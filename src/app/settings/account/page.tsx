@@ -34,7 +34,7 @@ export default function AccountSettingsPage() {
 
   const loadUserData = useCallback(async () => {
     try {
-      const res = await fetch("/api/dashboard");
+      const res = await fetch("/api/me");
       if (res.status === 401) {
         router.push("/login");
         return;
@@ -120,46 +120,46 @@ export default function AccountSettingsPage() {
       <div className="max-w-3xl mx-auto space-y-6">
         <Link
           href="/settings"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 hover:text-white transition group"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#cbd5e1] bg-white px-3 py-1.5 text-xs font-semibold text-[#334155] hover:bg-slate-50 hover:text-[#172033] transition"
         >
-          <ArrowLeft className="w-4 h-4 text-zinc-500 group-hover:text-white transition" />
+          <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Kembali ke Pengaturan</span>
         </Link>
 
         {/* Informasi Akun */}
-        <div className="rounded-2xl border border-zinc-800 bg-[#16171d] p-6 sm:p-8 shadow-sm">
-          <div className="flex items-center gap-3 pb-6 border-b border-zinc-800 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-indigo-950/70 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0">
-              <User className="w-5 h-5" />
+        <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+          <div className="flex items-center gap-3 pb-6 border-b border-slate-200 mb-6">
+            <div className="w-10 h-10 rounded-lg bg-[#eff6ff] border border-blue-200 flex items-center justify-center text-[#2563eb] shrink-0">
+              <User className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-white">Informasi Akun Pemilik</h2>
-              <p className="text-xs text-zinc-400">
+              <h2 className="text-base font-bold text-[#172033]">Informasi Akun Pemilik</h2>
+              <p className="text-xs text-[#64748b]">
                 Informasi identitas akun yang digunakan untuk masuk ke InvoGer.
               </p>
             </div>
           </div>
 
           {loading ? (
-            <div className="py-6 flex items-center justify-center gap-3 text-zinc-400">
-              <Loader2 className="w-5 h-5 animate-spin text-indigo-500" />
+            <div className="py-6 flex items-center justify-center gap-3 text-[#64748b]">
+              <Loader2 className="w-5 h-5 animate-spin text-[#2563eb]" aria-hidden="true" />
               <p className="text-sm">Memuat profil akun...</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl bg-[#1c1d24] border border-zinc-800/80">
-                <span className="text-xs text-zinc-400 font-medium">Nama Lengkap</span>
-                <p className="text-sm font-semibold text-white mt-1 flex items-center gap-2">
-                  <User className="w-4 h-4 text-zinc-500" />
-                  {user?.name || "-"}
+              <div className="p-4 rounded-lg bg-[#f8fafc] border border-slate-200">
+                <span className="text-xs text-[#64748b] font-medium">Nama Lengkap</span>
+                <p className="text-sm font-semibold text-[#172033] mt-1 flex items-center gap-2">
+                  <User className="w-4 h-4 text-[#64748b]" aria-hidden="true" />
+                  <span>{user?.name || "-"}</span>
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#1c1d24] border border-zinc-800/80">
-                <span className="text-xs text-zinc-400 font-medium">Alamat Email Terdaftar</span>
-                <p className="text-sm font-semibold text-white mt-1 flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-zinc-500" />
-                  {user?.email || "-"}
+              <div className="p-4 rounded-lg bg-[#f8fafc] border border-slate-200">
+                <span className="text-xs text-[#64748b] font-medium">Alamat Email Terdaftar</span>
+                <p className="text-sm font-semibold text-[#172033] mt-1 flex items-center gap-2">
+                  <Mail className="w-4 h-4 text-[#64748b]" aria-hidden="true" />
+                  <span>{user?.email || "-"}</span>
                 </p>
               </div>
             </div>
@@ -167,31 +167,32 @@ export default function AccountSettingsPage() {
         </div>
 
         {/* Ganti Kata Sandi */}
-        <div className="rounded-2xl border border-zinc-800 bg-[#16171d] p-6 sm:p-8 shadow-sm">
-          <div className="flex items-center gap-3 pb-6 border-b border-zinc-800 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-amber-950/70 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
-              <KeyRound className="w-5 h-5" />
+        <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+          <div className="flex items-center gap-3 pb-6 border-b border-slate-200 mb-6">
+            <div className="w-10 h-10 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 shrink-0">
+              <KeyRound className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-white">Ganti Kata Sandi</h2>
-              <p className="text-xs text-zinc-400">
-                Gunakan kombinasi sandi yang aman dan tidak mudah ditebak minimal 8 karakter.
+              <h2 className="text-base font-bold text-[#172033]">Ganti Kata Sandi</h2>
+              <p className="text-xs text-[#64748b]">
+                Gunakan kombinasi sandi yang aman minimal 8 karakter.
               </p>
             </div>
           </div>
 
           {passwordMsg && (
             <div
-              className={`p-4 rounded-xl flex items-center gap-3 text-sm mb-6 ${
+              role={passwordMsg.type === "error" ? "alert" : "status"}
+              className={`p-4 rounded-lg flex items-center gap-3 text-sm mb-6 ${
                 passwordMsg.type === "success"
-                  ? "bg-emerald-950/40 text-emerald-400 border border-emerald-500/30"
-                  : "bg-rose-950/40 text-rose-400 border border-rose-500/30"
+                  ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                  : "bg-red-50 text-red-700 border border-red-200"
               }`}
             >
               {passwordMsg.type === "success" ? (
-                <CheckCircle2 className="w-5 h-5 shrink-0" />
+                <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
               ) : (
-                <AlertCircle className="w-5 h-5 shrink-0" />
+                <AlertCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
               )}
               <span>{passwordMsg.text}</span>
             </div>
@@ -199,44 +200,44 @@ export default function AccountSettingsPage() {
 
           <form onSubmit={handleChangePassword} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
-                Kata Sandi Saat Ini <span className="text-rose-400">*</span>
+              <label htmlFor="acc-current-password" className="block text-sm font-medium text-[#334155] mb-1.5">
+                Kata Sandi Saat Ini <span className="text-red-600">*</span>
               </label>
               <PasswordInput
+                id="acc-current-password"
                 required
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder="Masukkan kata sandi saat ini"
-                className="bg-[#1c1d24] focus:border-indigo-500"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
-                  Kata Sandi Baru <span className="text-rose-400">*</span>
+                <label htmlFor="acc-new-password" className="block text-sm font-medium text-[#334155] mb-1.5">
+                  Kata Sandi Baru <span className="text-red-600">*</span>
                 </label>
                 <PasswordInput
+                  id="acc-new-password"
                   required
                   minLength={8}
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Minimal 8 karakter"
-                  className="bg-[#1c1d24] focus:border-indigo-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
-                  Konfirmasi Sandi Baru <span className="text-rose-400">*</span>
+                <label htmlFor="acc-confirm-password" className="block text-sm font-medium text-[#334155] mb-1.5">
+                  Konfirmasi Sandi Baru <span className="text-red-600">*</span>
                 </label>
                 <PasswordInput
+                  id="acc-confirm-password"
                   required
                   minLength={8}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Ulangi sandi baru"
-                  className="bg-[#1c1d24] focus:border-indigo-500"
                 />
               </div>
             </div>
@@ -245,16 +246,16 @@ export default function AccountSettingsPage() {
               <button
                 type="submit"
                 disabled={savingPassword}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-sm font-semibold shadow-lg shadow-indigo-600/30 transition cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-50 text-white text-sm font-semibold transition"
               >
                 {savingPassword ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
                     <span>Memperbarui...</span>
                   </>
                 ) : (
                   <>
-                    <Shield className="w-4 h-4" />
+                    <Shield className="w-4 h-4" aria-hidden="true" />
                     <span>Perbarui Kata Sandi</span>
                   </>
                 )}
@@ -266,4 +267,3 @@ export default function AccountSettingsPage() {
     </AppShell>
   );
 }
-

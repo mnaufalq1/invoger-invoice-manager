@@ -5,12 +5,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
-  Sparkles,
   Check,
   FileText,
   ScrollText,
   Calendar,
-  ArrowRight,
   Loader2,
   CheckCircle2,
   AlertCircle,
@@ -129,58 +127,57 @@ export default function SubscriptionSettingsPage() {
       <div className="max-w-4xl mx-auto space-y-6">
         <Link
           href="/settings"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 hover:text-white transition group"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#cbd5e1] bg-white px-3 py-1.5 text-xs font-semibold text-[#334155] hover:bg-slate-50 hover:text-[#172033] transition"
         >
-          <ArrowLeft className="w-4 h-4 text-zinc-500 group-hover:text-white transition" />
+          <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Kembali ke Pengaturan</span>
         </Link>
 
         {msg && (
           <div
-            className={`p-4 rounded-xl flex items-center gap-3 text-sm ${
+            role={msg.type === "error" ? "alert" : "status"}
+            className={`p-4 rounded-lg flex items-center gap-3 text-sm ${
               msg.type === "success"
-                ? "bg-emerald-950/40 text-emerald-400 border border-emerald-500/30"
-                : "bg-rose-950/40 text-rose-400 border border-rose-500/30"
+                ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                : "bg-red-50 text-red-700 border border-red-200"
             }`}
           >
             {msg.type === "success" ? (
-              <CheckCircle2 className="w-5 h-5 shrink-0" />
+              <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
             ) : (
-              <AlertCircle className="w-5 h-5 shrink-0" />
+              <AlertCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
             )}
             <span>{msg.text}</span>
           </div>
         )}
 
         {loading ? (
-          <div className="rounded-2xl border border-zinc-800 bg-[#16171d] py-16 flex flex-col items-center justify-center gap-3 text-zinc-400">
-            <Loader2 className="w-8 h-8 animate-spin text-blue-500" />
-            <p className="text-sm">Memuat data paket & kuota langganan...</p>
+          <div className="rounded-xl border border-slate-200 bg-white py-16 flex flex-col items-center justify-center gap-3 text-[#64748b]">
+            <Loader2 className="w-7 h-7 animate-spin text-[#2563eb]" aria-hidden="true" />
+            <p className="text-sm">Memuat data paket &amp; kuota langganan...</p>
           </div>
         ) : (
           <>
             {/* Status Card */}
-            <div className="rounded-2xl border border-zinc-800 bg-[#16171d] p-6 sm:p-8 relative overflow-hidden shadow-sm">
-              <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
-
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-zinc-800">
+            <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-slate-200">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-3">
-                    <h2 className="text-xl font-bold text-white">Status Paket Saat Ini</h2>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h2 className="text-xl font-bold text-[#172033]">Status Paket Saat Ini</h2>
                     <span
-                      className={`text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider ${
+                      className={`text-xs font-semibold px-2.5 py-1 rounded-md uppercase tracking-wider ${
                         isPremium
-                          ? "bg-blue-600/20 text-blue-400 border border-blue-500/30"
-                          : "bg-zinc-800 text-zinc-400 border border-zinc-700"
+                          ? "bg-[#eff6ff] text-[#1d4ed8] border border-blue-200"
+                          : "bg-slate-100 text-[#64748b] border border-slate-200"
                       }`}
                     >
                       {isPremium ? "Premium Unlimited" : "Free Plan"}
                     </span>
                   </div>
-                  <p className="text-xs text-zinc-400">
+                  <p className="text-xs text-[#64748b]">
                     {isPremium
-                      ? "Nikmati pembuatan invoice dan penawaran tanpa batas serta fitur cetak PDF instan."
-                      : "Akun Free memiliki batas kuota 10 dokumen invoice dan penawaran per bulan."}
+                      ? "Pembuatan invoice dan penawaran tanpa batas kuota bulanan serta fitur ekspor PDF."
+                      : "Akun Free memiliki batas kuota 10 dokumen invoice dan 10 penawaran per bulan."}
                   </p>
                 </div>
 
@@ -189,18 +186,15 @@ export default function SubscriptionSettingsPage() {
                     type="button"
                     onClick={handleUpgrade}
                     disabled={upgrading}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-xs font-semibold shadow-lg shadow-blue-600/30 transition cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-50 text-white text-xs font-semibold transition"
                   >
                     {upgrading ? (
                       <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
                         <span>Memproses...</span>
                       </>
                     ) : (
-                      <>
-                        <Sparkles className="w-4 h-4" />
-                        <span>{isPremium ? "Perpanjang (+30 Hari)" : "Tingkatkan ke Premium"}</span>
-                      </>
+                      <span>{isPremium ? "Perpanjang (+30 Hari)" : "Tingkatkan ke Premium"}</span>
                     )}
                   </button>
                 </div>
@@ -208,8 +202,8 @@ export default function SubscriptionSettingsPage() {
 
               {/* Masa Aktif jika ada */}
               {sub?.activeUntil && (
-                <div className="mt-4 flex items-center gap-2 text-xs text-blue-300">
-                  <Calendar className="w-4 h-4 text-blue-400" />
+                <div className="mt-4 flex items-center gap-2 text-xs text-[#1d4ed8]">
+                  <Calendar className="w-4 h-4 text-[#2563eb]" aria-hidden="true" />
                   <span>
                     Masa aktif Premium berlaku hingga:{" "}
                     <strong>{new Date(sub.activeUntil).toLocaleDateString("id-ID", { dateStyle: "long" })}</strong>
@@ -220,31 +214,31 @@ export default function SubscriptionSettingsPage() {
               {/* Progress Kuota */}
               <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Kuota Invoice */}
-                <div className="p-4 rounded-xl bg-[#1c1d24] border border-zinc-800/80 space-y-2">
+                <div className="p-4 rounded-lg bg-[#f8fafc] border border-slate-200 space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-zinc-300 flex items-center gap-2">
-                      <FileText className="w-4 h-4 text-blue-400" />
-                      Kuota Invoice Bulan Ini
+                    <span className="font-semibold text-[#334155] flex items-center gap-2">
+                      <FileText className="w-4 h-4 text-[#2563eb]" aria-hidden="true" />
+                      <span>Kuota Invoice Bulan Ini</span>
                     </span>
-                    <span className="font-mono font-bold text-white">
-                      {invoiceCount} / {isPremium ? "∞" : maxInvoices}
+                    <span className="tabular-nums font-bold text-[#172033]">
+                      {invoiceCount} / {isPremium ? "Tanpa Batas" : maxInvoices}
                     </span>
                   </div>
                   {!isPremium && (
-                    <div className="w-full bg-zinc-800 h-2 rounded-full overflow-hidden">
+                    <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all duration-500 ${
                           invoicePercent >= 90
-                            ? "bg-rose-500"
+                            ? "bg-red-600"
                             : invoicePercent >= 70
                             ? "bg-amber-500"
-                            : "bg-blue-500"
+                            : "bg-[#2563eb]"
                         }`}
                         style={{ width: `${invoicePercent}%` }}
                       />
                     </div>
                   )}
-                  <p className="text-[11px] text-zinc-500">
+                  <p className="text-[11px] text-[#64748b]">
                     {isPremium
                       ? "Akses pembuatan invoice tanpa batasan kuota."
                       : `Tersisa ${Math.max(0, maxInvoices - invoiceCount)} invoice gratis bulan ini.`}
@@ -252,31 +246,31 @@ export default function SubscriptionSettingsPage() {
                 </div>
 
                 {/* Kuota Penawaran */}
-                <div className="p-4 rounded-xl bg-[#1c1d24] border border-zinc-800/80 space-y-2">
+                <div className="p-4 rounded-lg bg-[#f8fafc] border border-slate-200 space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-zinc-300 flex items-center gap-2">
-                      <ScrollText className="w-4 h-4 text-indigo-400" />
-                      Kuota Penawaran Bulan Ini
+                    <span className="font-semibold text-[#334155] flex items-center gap-2">
+                      <ScrollText className="w-4 h-4 text-[#2563eb]" aria-hidden="true" />
+                      <span>Kuota Penawaran Bulan Ini</span>
                     </span>
-                    <span className="font-mono font-bold text-white">
-                      {quotationCount} / {isPremium ? "∞" : maxQuotations}
+                    <span className="tabular-nums font-bold text-[#172033]">
+                      {quotationCount} / {isPremium ? "Tanpa Batas" : maxQuotations}
                     </span>
                   </div>
                   {!isPremium && (
-                    <div className="w-full bg-zinc-800 h-2 rounded-full overflow-hidden">
+                    <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all duration-500 ${
                           quotationPercent >= 90
-                            ? "bg-rose-500"
+                            ? "bg-red-600"
                             : quotationPercent >= 70
                             ? "bg-amber-500"
-                            : "bg-indigo-500"
+                            : "bg-[#2563eb]"
                         }`}
                         style={{ width: `${quotationPercent}%` }}
                       />
                     </div>
                   )}
-                  <p className="text-[11px] text-zinc-500">
+                  <p className="text-[11px] text-[#64748b]">
                     {isPremium
                       ? "Akses pembuatan penawaran tanpa batasan kuota."
                       : `Tersisa ${Math.max(0, maxQuotations - quotationCount)} penawaran gratis bulan ini.`}
@@ -288,105 +282,104 @@ export default function SubscriptionSettingsPage() {
             {/* Komparasi Fitur & Paket */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
               {/* Paket Free */}
-              <div className="rounded-2xl border border-zinc-800 bg-[#16171d] p-6 flex flex-col justify-between space-y-4">
+              <div className="rounded-xl border border-slate-200 bg-white p-6 flex flex-col justify-between space-y-4">
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Mulai Gratis</span>
+                    <span className="text-xs font-semibold text-[#64748b] uppercase tracking-wider">
+                      Paket Dasar
+                    </span>
                     {!isPremium && (
-                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 uppercase tracking-wider">
+                      <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-[#eff6ff] text-[#1d4ed8] border border-blue-200">
                         Paket Aktif Saat Ini
                       </span>
                     )}
                   </div>
-                  <h3 className="text-lg font-bold text-white mt-1">Starter Free</h3>
-                  <div className="text-2xl font-bold text-white pt-2">
-                    Rp 0 <span className="text-xs font-normal text-zinc-500">/ selamanya</span>
+                  <h3 className="text-lg font-bold text-[#172033] mt-1">Starter Free</h3>
+                  <div className="text-2xl font-bold text-[#172033] pt-2 tabular-nums">
+                    Rp 0 <span className="text-xs font-normal text-[#64748b]">/ selamanya</span>
                   </div>
 
-                  <ul className="space-y-2.5 text-xs text-zinc-300 pt-4 mt-4 border-t border-zinc-800/80">
+                  <ul className="space-y-2.5 text-xs text-[#334155] pt-4 mt-4 border-t border-slate-100">
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <Check className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
                       <span>Maksimal 10 Invoice per bulan</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <Check className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
                       <span>Maksimal 10 Penawaran per bulan</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span>Manajemen data pelanggan & produk</span>
+                      <Check className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
+                      <span>Manajemen data pelanggan</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span>Download PDF & ringkasan laporan</span>
+                      <Check className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
+                      <span>Download PDF &amp; ringkasan laporan</span>
                     </li>
                   </ul>
                 </div>
 
-                <div className="pt-4 border-t border-zinc-800/80">
-                  <span className="block w-full py-2.5 px-4 rounded-xl text-center text-xs font-semibold bg-zinc-800/60 text-zinc-400 border border-zinc-700/50">
+                <div className="pt-4 border-t border-slate-100">
+                  <span className="block w-full py-2.5 px-4 rounded-lg text-center text-xs font-semibold bg-slate-100 text-[#64748b] border border-slate-200">
                     {!isPremium ? "Paket Anda Sedang Digunakan" : "Paket Dasar"}
                   </span>
                 </div>
               </div>
 
               {/* Paket Premium */}
-              <div className="rounded-2xl border border-blue-500/40 bg-gradient-to-b from-blue-950/20 to-[#16171d] p-6 flex flex-col justify-between space-y-4 relative">
-                <div className="absolute top-4 right-4">
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-500 text-white uppercase tracking-wider">
-                    Paling Populer
-                  </span>
-                </div>
-
+              <div className="rounded-xl border-2 border-[#2563eb] bg-white p-6 flex flex-col justify-between space-y-4">
                 <div>
-                  <div className="space-y-1">
-                    <span className="text-xs font-bold text-blue-400 uppercase tracking-wider flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5" />
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-[#2563eb] uppercase tracking-wider">
                       Bisnis Bertumbuh
                     </span>
-                    <h3 className="text-lg font-bold text-white">Premium Unlimited</h3>
-                    <div className="text-2xl font-bold text-white pt-2">
-                      Rp 29.000 <span className="text-xs font-normal text-zinc-400">/ bulan</span>
-                    </div>
+                    {isPremium && (
+                      <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-[#eff6ff] text-[#1d4ed8] border border-blue-200">
+                        Aktif
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="text-lg font-bold text-[#172033] mt-1">Premium Unlimited</h3>
+                  <div className="text-2xl font-bold text-[#172033] pt-2 tabular-nums">
+                    Rp 29.000 <span className="text-xs font-normal text-[#64748b]">/ bulan</span>
                   </div>
 
-                  <ul className="space-y-2.5 text-xs text-zinc-300 pt-4 mt-4 border-t border-blue-500/20">
+                  <ul className="space-y-2.5 text-xs text-[#334155] pt-4 mt-4 border-t border-slate-100">
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-blue-400 shrink-0" />
-                      <strong className="text-white">Invoice Tanpa Batas (Unlimited)</strong>
+                      <Check className="w-4 h-4 text-[#2563eb] shrink-0" aria-hidden="true" />
+                      <strong className="text-[#172033]">Invoice Tanpa Batas (Unlimited)</strong>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-blue-400 shrink-0" />
-                      <strong className="text-white">Penawaran Tanpa Batas (Unlimited)</strong>
+                      <Check className="w-4 h-4 text-[#2563eb] shrink-0" aria-hidden="true" />
+                      <strong className="text-[#172033]">Penawaran Tanpa Batas (Unlimited)</strong>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-blue-400 shrink-0" />
+                      <Check className="w-4 h-4 text-[#2563eb] shrink-0" aria-hidden="true" />
                       <span>Hapus batasan kuota bulanan</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-blue-400 shrink-0" />
-                      <span>Dukungan prioritas & export laporan PDF</span>
+                      <Check className="w-4 h-4 text-[#2563eb] shrink-0" aria-hidden="true" />
+                      <span>Dukungan prioritas &amp; export laporan PDF</span>
                     </li>
                   </ul>
                 </div>
 
-                <div className="pt-4 border-t border-blue-500/20">
+                <div className="pt-4 border-t border-slate-100">
                   <button
                     type="button"
                     onClick={handleUpgrade}
                     disabled={upgrading}
-                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold text-xs shadow-lg shadow-blue-600/30 transition cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-50 text-white font-semibold text-xs transition"
                   >
                     {upgrading ? (
                       <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
                         <span>Memproses Langganan...</span>
                       </>
                     ) : (
-                      <>
-                        <Sparkles className="w-3.5 h-3.5" />
-                        <span>{isPremium ? "Perpanjang Masa Aktif (+30 Hari)" : "Aktifkan Premium Sekarang (Rp 29.000)"}</span>
-                      </>
+                      <span>
+                        {isPremium ? "Perpanjang Masa Aktif (+30 Hari)" : "Aktifkan Premium Sekarang (Rp 29.000)"}
+                      </span>
                     )}
                   </button>
                 </div>
@@ -394,61 +387,61 @@ export default function SubscriptionSettingsPage() {
             </div>
 
             {/* TABEL RINCIAN PERBANDINGAN FITUR LENGKAP */}
-            <div className="rounded-2xl border border-zinc-800 bg-[#16171d] overflow-hidden shadow-sm">
-              <div className="p-5 border-b border-zinc-800">
-                <h3 className="text-sm font-bold text-white">Rincian Perbandingan Fasilitas Paket</h3>
-                <p className="text-xs text-zinc-400 mt-0.5">
-                  Seluruh fitur dirancang untuk kemudahan dan kelancaran penagihan usaha Anda.
+            <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+              <div className="p-5 border-b border-slate-200">
+                <h3 className="text-sm font-bold text-[#172033]">Rincian Perbandingan Fasilitas Paket</h3>
+                <p className="text-xs text-[#64748b] mt-0.5">
+                  Perbandingan fitur antara Starter Free dan Premium Unlimited.
                 </p>
               </div>
 
-              <div className="divide-y divide-zinc-800/80 text-xs">
-                <div className="grid grid-cols-3 bg-zinc-900/60 p-3 font-semibold uppercase tracking-wider text-zinc-400">
+              <div className="divide-y divide-slate-200 text-xs">
+                <div className="grid grid-cols-3 bg-slate-50 p-3 font-semibold uppercase tracking-wider text-[#64748b]">
                   <div>Fitur Utama</div>
                   <div className="text-center">Starter Free</div>
-                  <div className="text-center text-blue-400 font-bold">Premium Unlimited</div>
+                  <div className="text-center text-[#2563eb] font-bold">Premium Unlimited</div>
                 </div>
 
                 <div className="grid grid-cols-3 p-3.5 items-center">
-                  <span className="font-medium text-white">Kuota Dokumen Invoice Bulanan</span>
-                  <span className="text-center text-zinc-400">10 dokumen</span>
-                  <span className="text-center text-emerald-400 font-bold">Tanpa Batas (∞)</span>
+                  <span className="font-medium text-[#172033]">Kuota Dokumen Invoice Bulanan</span>
+                  <span className="text-center text-[#64748b]">10 dokumen</span>
+                  <span className="text-center text-emerald-700 font-semibold">Tanpa Batas</span>
                 </div>
 
                 <div className="grid grid-cols-3 p-3.5 items-center">
-                  <span className="font-medium text-white">Kuota Dokumen Penawaran Bulanan</span>
-                  <span className="text-center text-zinc-400">10 dokumen</span>
-                  <span className="text-center text-emerald-400 font-bold">Tanpa Batas (∞)</span>
+                  <span className="font-medium text-[#172033]">Kuota Dokumen Penawaran Bulanan</span>
+                  <span className="text-center text-[#64748b]">10 dokumen</span>
+                  <span className="text-center text-emerald-700 font-semibold">Tanpa Batas</span>
                 </div>
 
                 <div className="grid grid-cols-3 p-3.5 items-center">
-                  <span className="font-medium text-white">Cetak & Unduh Dokumen PDF Resmi A4</span>
-                  <span className="text-center text-emerald-400 font-bold">✓</span>
-                  <span className="text-center text-emerald-400 font-bold">✓</span>
+                  <span className="font-medium text-[#172033]">Cetak &amp; Unduh Dokumen PDF Resmi A4</span>
+                  <span className="text-center text-emerald-700 font-semibold">Tersedia</span>
+                  <span className="text-center text-emerald-700 font-semibold">Tersedia</span>
                 </div>
 
                 <div className="grid grid-cols-3 p-3.5 items-center">
-                  <span className="font-medium text-white">Konversi Penawaran ke Invoice 1-Klik</span>
-                  <span className="text-center text-emerald-400 font-bold">✓</span>
-                  <span className="text-center text-emerald-400 font-bold">✓</span>
+                  <span className="font-medium text-[#172033]">Konversi Penawaran ke Invoice 1-Klik</span>
+                  <span className="text-center text-emerald-700 font-semibold">Tersedia</span>
+                  <span className="text-center text-emerald-700 font-semibold">Tersedia</span>
                 </div>
 
                 <div className="grid grid-cols-3 p-3.5 items-center">
-                  <span className="font-medium text-white">Pencatatan Riwayat Pembayaran & Piutang</span>
-                  <span className="text-center text-emerald-400 font-bold">✓</span>
-                  <span className="text-center text-emerald-400 font-bold">✓</span>
+                  <span className="font-medium text-[#172033]">Pencatatan Riwayat Pembayaran &amp; Piutang</span>
+                  <span className="text-center text-emerald-700 font-semibold">Tersedia</span>
+                  <span className="text-center text-emerald-700 font-semibold">Tersedia</span>
                 </div>
 
                 <div className="grid grid-cols-3 p-3.5 items-center">
-                  <span className="font-medium text-white">Analisis Finansial & Unduh Laporan PDF</span>
-                  <span className="text-center text-zinc-400">Dasar</span>
-                  <span className="text-center text-blue-400 font-bold">Lengkap & Export PDF</span>
+                  <span className="font-medium text-[#172033]">Analisis Finansial &amp; Unduh Laporan PDF</span>
+                  <span className="text-center text-[#64748b]">Dasar</span>
+                  <span className="text-center text-[#2563eb] font-semibold">Lengkap &amp; Export PDF</span>
                 </div>
 
                 <div className="grid grid-cols-3 p-3.5 items-center">
-                  <span className="font-medium text-white">Prioritas Dukungan Teknis</span>
-                  <span className="text-center text-zinc-500">Standar</span>
-                  <span className="text-center text-blue-400 font-bold">Prioritas Cepat</span>
+                  <span className="font-medium text-[#172033]">Prioritas Dukungan Teknis</span>
+                  <span className="text-center text-[#64748b]">Standar</span>
+                  <span className="text-center text-[#2563eb] font-semibold">Prioritas Cepat</span>
                 </div>
               </div>
             </div>

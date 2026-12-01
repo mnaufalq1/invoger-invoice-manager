@@ -135,49 +135,50 @@ export default function BusinessProfilePage() {
         {/* Tombol Navigasi Kembali */}
         <Link
           href="/settings"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 hover:text-white transition group"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#cbd5e1] bg-white px-3 py-1.5 text-xs font-semibold text-[#334155] hover:bg-slate-50 hover:text-[#172033] transition"
         >
-          <ArrowLeft className="w-4 h-4 text-zinc-500 group-hover:text-white transition" />
+          <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Kembali ke Pengaturan</span>
         </Link>
 
         {msg && (
           <div
-            className={`p-4 rounded-xl flex items-center gap-3 text-sm ${
+            role={msg.type === "error" ? "alert" : "status"}
+            className={`p-4 rounded-lg flex items-center gap-3 text-sm ${
               msg.type === "success"
-                ? "bg-emerald-950/40 text-emerald-400 border border-emerald-500/30"
-                : "bg-rose-950/40 text-rose-400 border border-rose-500/30"
+                ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                : "bg-red-50 text-red-700 border border-red-200"
             }`}
           >
             {msg.type === "success" ? (
-              <CheckCircle2 className="w-5 h-5 shrink-0" />
+              <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
             ) : (
-              <AlertCircle className="w-5 h-5 shrink-0" />
+              <AlertCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
             )}
             <span>{msg.text}</span>
           </div>
         )}
 
         {loading ? (
-          <div className="py-16 rounded-2xl border border-zinc-800 bg-[#16171d] flex flex-col items-center justify-center gap-3 text-zinc-400">
-            <Loader2 className="w-8 h-8 animate-spin text-blue-500" />
+          <div className="py-16 rounded-xl border border-slate-200 bg-white flex flex-col items-center justify-center gap-3 text-[#64748b]">
+            <Loader2 className="w-7 h-7 animate-spin text-[#2563eb]" aria-hidden="true" />
             <p className="text-sm">Memuat profil usaha...</p>
           </div>
         ) : (
           <>
             {/* FORM EDIT DATA PROFIL & TOMBOL UNDO */}
-            <div className="rounded-2xl border border-zinc-800 bg-[#16171d] p-6 sm:p-8 shadow-sm">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-zinc-800 mb-6">
+            <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-slate-200 mb-6">
                 <div>
-                  <h3 className="text-base font-bold text-white flex items-center gap-2">
+                  <h2 className="text-base font-bold text-[#172033] flex items-center gap-2">
                     <span>Formulir Perubahan Profil</span>
                     {isDirty && (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                        Ada Perubahan Belum Disimpan
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200">
+                        Belum Disimpan
                       </span>
                     )}
-                  </h3>
-                  <p className="text-xs text-zinc-400 mt-0.5">
+                  </h2>
+                  <p className="text-xs text-[#64748b] mt-0.5">
                     Perbarui rincian usaha Anda di bawah ini dan tekan Simpan.
                   </p>
                 </div>
@@ -187,10 +188,10 @@ export default function BusinessProfilePage() {
                   <button
                     type="button"
                     onClick={handleUndo}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-300 hover:text-white transition cursor-pointer self-start sm:self-auto"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#cbd5e1] bg-white hover:bg-slate-50 text-xs font-semibold text-[#334155] transition self-start sm:self-auto"
                     title="Batalkan seluruh editan yang belum disimpan"
                   >
-                    <Undo2 className="w-3.5 h-3.5 text-amber-400" />
+                    <Undo2 className="w-3.5 h-3.5 text-amber-600" aria-hidden="true" />
                     <span>Batalkan Perubahan</span>
                   </button>
                 )}
@@ -198,37 +199,38 @@ export default function BusinessProfilePage() {
 
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
-                    Nama Bisnis / Perusahaan{" "}
-                    <span className="text-rose-400">*</span>
+                  <label htmlFor="prof-name" className="block text-sm font-medium text-[#334155] mb-1.5">
+                    Nama Bisnis / Perusahaan <span className="text-red-600">*</span>
                   </label>
                   <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-500">
-                      <Building2 className="w-4 h-4" />
+                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#94a3b8]">
+                      <Building2 className="w-4 h-4" aria-hidden="true" />
                     </div>
                     <input
+                      id="prof-name"
                       type="text"
                       required
                       value={profile.businessName}
                       onChange={(e) =>
                         setProfile({ ...profile, businessName: e.target.value })
                       }
-                      placeholder="Contoh: PT Solusi Digital Prima"
-                      className="w-full bg-[#1c1d24] border border-zinc-700/80 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 transition"
+                      placeholder="Nama bisnis atau nama usaha Anda"
+                      className="w-full bg-white border border-[#cbd5e1] rounded-lg pl-10 pr-4 py-2.5 text-sm text-[#172033] placeholder-[#94a3b8] focus:outline-none focus:border-[#2563eb] focus:ring-4 focus:ring-[#dbeafe] transition"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
-                      Email Bisnis <span className="text-rose-400">*</span>
+                    <label htmlFor="prof-email" className="block text-sm font-medium text-[#334155] mb-1.5">
+                      Email Bisnis <span className="text-red-600">*</span>
                     </label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-500">
-                        <Mail className="w-4 h-4" />
+                      <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#94a3b8]">
+                        <Mail className="w-4 h-4" aria-hidden="true" />
                       </div>
                       <input
+                        id="prof-email"
                         type="email"
                         required
                         value={profile.businessEmail}
@@ -238,23 +240,23 @@ export default function BusinessProfilePage() {
                             businessEmail: e.target.value,
                           })
                         }
-                        placeholder="billing@perusahaan.com"
-                        className="w-full bg-[#1c1d24] border border-zinc-700/80 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 transition"
+                        placeholder="email@example.com"
+                        className="w-full bg-white border border-[#cbd5e1] rounded-lg pl-10 pr-4 py-2.5 text-sm text-[#172033] placeholder-[#94a3b8] focus:outline-none focus:border-[#2563eb] focus:ring-4 focus:ring-[#dbeafe] transition"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
-                      No. Telepon / WhatsApp{" "}
-                      <span className="text-rose-400">*</span>
+                    <label htmlFor="prof-phone" className="block text-sm font-medium text-[#334155] mb-1.5">
+                      No. Telepon / WhatsApp <span className="text-red-600">*</span>
                     </label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-500">
-                        <Phone className="w-4 h-4" />
+                      <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#94a3b8]">
+                        <Phone className="w-4 h-4" aria-hidden="true" />
                       </div>
                       <input
-                        type="text"
+                        id="prof-phone"
+                        type="tel"
                         required
                         value={profile.businessPhone}
                         onChange={(e) =>
@@ -263,22 +265,23 @@ export default function BusinessProfilePage() {
                             businessPhone: e.target.value,
                           })
                         }
-                        placeholder="081234567890"
-                        className="w-full bg-[#1c1d24] border border-zinc-700/80 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 transition"
+                        placeholder="0812xxxxxxxx"
+                        className="w-full bg-white border border-[#cbd5e1] rounded-lg pl-10 pr-4 py-2.5 text-sm text-[#172033] placeholder-[#94a3b8] focus:outline-none focus:border-[#2563eb] focus:ring-4 focus:ring-[#dbeafe] transition"
                       />
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+                  <label htmlFor="prof-address" className="block text-sm font-medium text-[#334155] mb-1.5">
                     Alamat Lengkap Bisnis
                   </label>
                   <div className="relative">
-                    <div className="absolute top-3 left-3.5 pointer-events-none text-zinc-500">
-                      <MapPin className="w-4 h-4" />
+                    <div className="absolute top-3 left-3.5 pointer-events-none text-[#94a3b8]">
+                      <MapPin className="w-4 h-4" aria-hidden="true" />
                     </div>
                     <textarea
+                      id="prof-address"
                       rows={3}
                       value={profile.businessAddress}
                       onChange={(e) =>
@@ -288,53 +291,52 @@ export default function BusinessProfilePage() {
                         })
                       }
                       placeholder="Alamat kantor atau lokasi operasional bisnis Anda..."
-                      className="w-full bg-[#1c1d24] border border-zinc-700/80 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 transition resize-none"
+                      className="w-full bg-white border border-[#cbd5e1] rounded-lg pl-10 pr-4 py-2.5 text-sm text-[#172033] placeholder-[#94a3b8] focus:outline-none focus:border-[#2563eb] focus:ring-4 focus:ring-[#dbeafe] transition resize-none"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+                  <label htmlFor="prof-tax" className="block text-sm font-medium text-[#334155] mb-1.5">
                     NPWP Bisnis (Opsional)
                   </label>
                   <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-500">
-                      <FileText className="w-4 h-4" />
+                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#94a3b8]">
+                      <FileText className="w-4 h-4" aria-hidden="true" />
                     </div>
                     <input
+                      id="prof-tax"
                       type="text"
                       value={profile.taxNumber}
                       onChange={(e) =>
                         setProfile({ ...profile, taxNumber: e.target.value })
                       }
                       placeholder="00.000.000.0-000.000"
-                      className="w-full bg-[#1c1d24] border border-zinc-700/80 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 transition"
+                      className="w-full bg-white border border-[#cbd5e1] rounded-lg pl-10 pr-4 py-2.5 text-sm text-[#172033] placeholder-[#94a3b8] focus:outline-none focus:border-[#2563eb] focus:ring-4 focus:ring-[#dbeafe] transition"
                     />
                   </div>
                 </div>
 
-                {/* Footer Tombol Aksi: Undo dan Simpan */}
-                <div className="pt-4 flex items-center justify-between border-t border-zinc-800">
-                  <div>
-                    <span className="text-xs text-zinc-500 flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-zinc-600" />
-                      Data profil selaras dengan data tersimpan
-                    </span>
-                  </div>
+                {/* Footer Tombol Aksi */}
+                <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-200">
+                  <span className="text-xs text-[#64748b] flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-[#2563eb]" aria-hidden="true" />
+                    <span>{isDirty ? "Perubahan siap disimpan" : "Data profil selaras dengan data tersimpan"}</span>
+                  </span>
 
                   <button
                     type="submit"
                     disabled={saving || !isDirty}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-semibold shadow-lg shadow-blue-600/30 transition cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-40 text-white text-sm font-semibold transition"
                   >
                     {saving ? (
                       <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
                         <span>Menyimpan...</span>
                       </>
                     ) : (
                       <>
-                        <Save className="w-4 h-4" />
+                        <Save className="w-4 h-4" aria-hidden="true" />
                         <span>Simpan Profil Bisnis</span>
                       </>
                     )}

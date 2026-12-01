@@ -45,45 +45,62 @@ export async function GET(request: Request) {
           }
         : undefined;
 
-    // Ambil semua invoice dalam range
-    const invoices = await prisma.document.findMany({
-      where: {
-        userId,
-        type: "INVOICE",
-        ...(dateFilter ? { issueDate: dateFilter } : {}),
-      },
-      include: {
-        customer: true,
-        payments: true,
-      },
-      orderBy: { issueDate: "desc" },
-    });
-
-    // Ambil semua quotation dalam range
-    const quotations = await prisma.document.findMany({
-      where: {
-        userId,
-        type: "QUOTATION",
-        ...(dateFilter ? { issueDate: dateFilter } : {}),
-      },
-    });
-
-    // Ambil riwayat pembayaran
-    const payments = await prisma.payment.findMany({
-      where: {
-        userId,
-        ...(dateFilter ? { paymentDate: dateFilter } : {}),
-      },
-      include: {
-        document: {
-          include: {
-            customer: true,
+    // Jalankan semua query secara paralel dengan field select spesifik
+    const [invoices, quotations, payments] = await Promise.all([
+      prisma.document.findMany({
+        where: {
+          userId,
+          type: "INVOICE",
+          ...(dateFilter ? { issueDate: dateFilter } : {}),
+        },
+        select: {
+          total: true,
+          status: true,
+          dueDate: true,
+          customer: {
+            select: { id: true, name: true },
+          },
+          payments: {
+            select: { amount: true },
           },
         },
-      },
-      orderBy: { paymentDate: "desc" },
-      take: 10,
-    });
+        orderBy: { issueDate: "desc" },
+      }),
+      prisma.document.findMany({
+        where: {
+          userId,
+          type: "QUOTATION",
+          ...(dateFilter ? { issueDate: dateFilter } : {}),
+        },
+        select: {
+          status: true,
+          total: true,
+        },
+      }),
+      prisma.payment.findMany({
+        where: {
+          userId,
+          ...(dateFilter ? { paymentDate: dateFilter } : {}),
+        },
+        select: {
+          id: true,
+          amount: true,
+          paymentDate: true,
+          paymentMethod: true,
+          reference: true,
+          document: {
+            select: {
+              documentNumber: true,
+              customer: {
+                select: { name: true },
+              },
+            },
+          },
+        },
+        orderBy: { paymentDate: "desc" },
+        take: 10,
+      }),
+    ]);
 
     // 1. Agregasi Finansial
     let totalRevenue = 0; // Total yang sudah dibayar

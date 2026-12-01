@@ -21,12 +21,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
+      lang="id"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#0c0d12] text-zinc-100">
+      <body className="min-h-full flex flex-col bg-[#f8fafc] text-[#172033]">
         {children}
-        <Toaster theme="dark" richColors closeButton position="top-center" duration={3000} />
+        <Toaster theme="light" richColors closeButton position="top-center" duration={3000} />
       </body>
     </html>
   );

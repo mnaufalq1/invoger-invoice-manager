@@ -69,13 +69,13 @@ type Profile = {
 };
 
 const STATUS_LABELS: Record<string, { label: string; className: string }> = {
-  DRAFT: { label: "Draft", className: "bg-zinc-800 border-zinc-700 text-zinc-400" },
-  SENT: { label: "Terkirim", className: "bg-blue-950/70 border-blue-500/30 text-blue-400" },
-  ACCEPTED: { label: "Disetujui", className: "bg-teal-950/70 border-teal-500/30 text-teal-400" },
-  REJECTED: { label: "Ditolak", className: "bg-rose-950/70 border-rose-500/30 text-rose-400" },
-  PAID: { label: "Lunas", className: "bg-emerald-950/70 border-emerald-500/30 text-emerald-400" },
-  OVERDUE: { label: "Jatuh Tempo", className: "bg-amber-950/70 border-amber-500/30 text-amber-400" },
-  CANCELLED: { label: "Dibatalkan", className: "bg-zinc-900 border-zinc-800 text-zinc-500" },
+  DRAFT: { label: "Draft", className: "bg-slate-100 border-slate-200 text-[#475569]" },
+  SENT: { label: "Terkirim", className: "bg-[#eff6ff] border-blue-200 text-[#1d4ed8]" },
+  ACCEPTED: { label: "Disetujui", className: "bg-emerald-50 border-emerald-200 text-emerald-800" },
+  REJECTED: { label: "Ditolak", className: "bg-red-50 border-red-200 text-red-800" },
+  PAID: { label: "Lunas", className: "bg-emerald-50 border-emerald-200 text-emerald-800" },
+  OVERDUE: { label: "Jatuh Tempo", className: "bg-amber-50 border-amber-200 text-amber-800" },
+  CANCELLED: { label: "Dibatalkan", className: "bg-slate-100 border-slate-200 text-[#64748b]" },
 };
 
 const PAYMENT_METHODS: Record<string, string> = {
@@ -287,7 +287,7 @@ function InvoiceDetailContent({
 
   const statusInfo = STATUS_LABELS[invoice.status] || {
     label: invoice.status,
-    className: "bg-zinc-800 text-zinc-400",
+    className: "bg-slate-100 border-slate-200 text-[#64748b]",
   };
 
   const formattedIssueDate = new Date(invoice.issueDate).toLocaleDateString(
@@ -310,7 +310,7 @@ function InvoiceDetailContent({
       action={
         <div className="flex items-center gap-2">
           <span
-            className={`rounded-full border px-3 py-1 text-xs font-semibold ${statusInfo.className}`}
+            className={`rounded-md border px-3 py-1 text-xs font-semibold ${statusInfo.className}`}
           >
             {statusInfo.label}
           </span>
@@ -322,66 +322,64 @@ function InvoiceDetailContent({
         <div>
           <Link
             href="/invoices"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 hover:text-white transition group"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#cbd5e1] bg-white px-3 py-1.5 text-xs font-semibold text-[#334155] hover:bg-slate-50 hover:text-[#172033] transition"
           >
-            <span className="flex h-7 items-center rounded-lg border border-zinc-700/80 bg-zinc-800/90 px-2.5 py-1 text-zinc-300 group-hover:border-zinc-500 group-hover:bg-zinc-700 group-hover:text-white transition">
-              ← Kembali ke Invoice
-            </span>
+            <span>&larr; Kembali ke Invoice</span>
           </Link>
         </div>
 
         {/* Paper Invoice Box */}
-        <div className="rounded-2xl border border-zinc-800 bg-[#16171d] p-6 sm:p-10 shadow-xl">
+        <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-10">
           {/* Header invoice: Pengirim vs Penerima */}
-          <div className="flex flex-col gap-8 sm:flex-row sm:justify-between border-b border-zinc-800 pb-8">
+          <div className="flex flex-col gap-8 sm:flex-row sm:justify-between border-b border-slate-200 pb-8">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#2563eb]">
                 Penerbit Tagihan
               </span>
-              <h2 className="mt-1 text-xl font-bold text-white">
+              <h2 className="mt-1 text-xl font-bold text-[#172033]">
                 {profile?.businessName || "Bisnis Saya"}
               </h2>
               {profile?.businessAddress && (
-                <p className="mt-1 text-xs text-zinc-400 whitespace-pre-line">
+                <p className="mt-1 text-xs text-[#64748b] whitespace-pre-line">
                   {profile.businessAddress}
                 </p>
               )}
               {profile?.businessEmail && (
-                <p className="mt-0.5 text-xs text-zinc-400">
+                <p className="mt-0.5 text-xs text-[#64748b]">
                   Email: {profile.businessEmail}
                 </p>
               )}
               {profile?.businessPhone && (
-                <p className="mt-0.5 text-xs text-zinc-400">
+                <p className="mt-0.5 text-xs text-[#64748b]">
                   Telp: {profile.businessPhone}
                 </p>
               )}
               {profile?.taxNumber && (
-                <p className="mt-0.5 text-xs text-zinc-400">
+                <p className="mt-0.5 text-xs text-[#64748b]">
                   NPWP: {profile.taxNumber}
                 </p>
               )}
             </div>
 
             <div className="sm:text-right">
-              <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#64748b]">
                 Ditagihkan Kepada
               </span>
-              <h3 className="mt-1 text-lg font-bold text-white">
+              <h3 className="mt-1 text-lg font-bold text-[#172033]">
                 {invoice.customer.name}
               </h3>
               {invoice.customer.address && (
-                <p className="mt-1 text-xs text-zinc-400 whitespace-pre-line">
+                <p className="mt-1 text-xs text-[#64748b] whitespace-pre-line">
                   {invoice.customer.address}
                 </p>
               )}
               {invoice.customer.email && (
-                <p className="mt-0.5 text-xs text-zinc-400">
+                <p className="mt-0.5 text-xs text-[#64748b]">
                   Email: {invoice.customer.email}
                 </p>
               )}
               {invoice.customer.phone && (
-                <p className="mt-0.5 text-xs text-zinc-400">
+                <p className="mt-0.5 text-xs text-[#64748b]">
                   Telp: {invoice.customer.phone}
                 </p>
               )}
@@ -389,30 +387,30 @@ function InvoiceDetailContent({
           </div>
 
           {/* Info Tanggal & Nomor */}
-          <div className="grid grid-cols-2 gap-4 py-6 sm:grid-cols-4 border-b border-zinc-800 text-xs">
+          <div className="grid grid-cols-2 gap-4 py-6 sm:grid-cols-4 border-b border-slate-200 text-xs">
             <div>
-              <span className="font-medium text-zinc-500">Nomor Invoice</span>
-              <p className="mt-1 font-bold text-white text-sm">
+              <span className="font-medium text-[#64748b]">Nomor Invoice</span>
+              <p className="mt-1 font-bold text-[#172033] text-sm">
                 {invoice.documentNumber}
               </p>
             </div>
             <div>
-              <span className="font-medium text-zinc-500">Tanggal Terbit</span>
-              <p className="mt-1 font-semibold text-zinc-200">
+              <span className="font-medium text-[#64748b]">Tanggal Terbit</span>
+              <p className="mt-1 font-semibold text-[#172033]">
                 {formattedIssueDate}
               </p>
             </div>
             <div>
-              <span className="font-medium text-zinc-500">Jatuh Tempo</span>
-              <p className="mt-1 font-semibold text-zinc-200">
+              <span className="font-medium text-[#64748b]">Jatuh Tempo</span>
+              <p className="mt-1 font-semibold text-[#172033]">
                 {formattedDueDate || "-"}
               </p>
             </div>
             <div>
-              <span className="font-medium text-zinc-500">Status Tagihan</span>
+              <span className="font-medium text-[#64748b]">Status Tagihan</span>
               <div className="mt-1">
                 <span
-                  className={`inline-flex rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${statusInfo.className}`}
+                  className={`inline-flex rounded-md border px-2.5 py-0.5 text-[11px] font-semibold ${statusInfo.className}`}
                 >
                   {statusInfo.label}
                 </span>
@@ -424,28 +422,28 @@ function InvoiceDetailContent({
           <div className="py-6 overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-zinc-800 text-zinc-400">
+                <tr className="border-b border-slate-200 text-[#64748b]">
                   <th className="py-3 font-semibold">Deskripsi</th>
                   <th className="py-3 text-right font-semibold">Qty</th>
                   <th className="py-3 text-right font-semibold">Harga Satuan</th>
                   <th className="py-3 text-right font-semibold">Jumlah</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/60 text-zinc-200">
+              <tbody className="divide-y divide-slate-100 text-[#334155]">
                 {invoice.items.map((item) => (
                   <tr key={item.id}>
                     <td className="py-3.5">
-                      <div className="font-medium text-white">{item.description}</div>
-                      <div className="text-[11px] text-zinc-500">{item.unit}</div>
+                      <div className="font-medium text-[#172033]">{item.description}</div>
+                      <div className="text-[11px] text-[#64748b]">{item.unit}</div>
                     </td>
-                    <td className="py-3.5 text-right font-mono">
+                    <td className="py-3.5 text-right tabular-nums">
                       {Number(item.quantity).toLocaleString("id-ID")}
                     </td>
-                    <td className="py-3.5 text-right font-mono">
-                      Rp {Number(item.unitPrice).toLocaleString("id-ID")}
+                    <td className="py-3.5 text-right tabular-nums">
+                      Rp{Number(item.unitPrice).toLocaleString("id-ID")}
                     </td>
-                    <td className="py-3.5 text-right font-mono font-semibold text-white">
-                      Rp {Number(item.lineTotal).toLocaleString("id-ID")}
+                    <td className="py-3.5 text-right tabular-nums font-semibold text-[#172033]">
+                      Rp{Number(item.lineTotal).toLocaleString("id-ID")}
                     </td>
                   </tr>
                 ))}
@@ -454,20 +452,20 @@ function InvoiceDetailContent({
           </div>
 
           {/* Summary Totals & Sisa Tagihan */}
-          <div className="border-t border-zinc-800 pt-6">
+          <div className="border-t border-slate-200 pt-6">
             <div className="flex flex-col gap-6 sm:flex-row sm:justify-between">
               {/* Catatan / Terms */}
-              <div className="flex-1 space-y-3 text-xs text-zinc-400">
+              <div className="flex-1 space-y-3 text-xs text-[#64748b]">
                 {invoice.notes && (
                   <div>
-                    <span className="font-semibold text-zinc-300">Catatan:</span>
+                    <span className="font-semibold text-[#334155]">Catatan:</span>
                     <p className="mt-0.5 whitespace-pre-line">{invoice.notes}</p>
                   </div>
                 )}
                 {invoice.terms && (
                   <div>
-                    <span className="font-semibold text-zinc-300">
-                      Syarat & Ketentuan:
+                    <span className="font-semibold text-[#334155]">
+                      Syarat &amp; Ketentuan:
                     </span>
                     <p className="mt-0.5 whitespace-pre-line">{invoice.terms}</p>
                   </div>
@@ -476,53 +474,53 @@ function InvoiceDetailContent({
 
               {/* Rincian Angka & Pembayaran */}
               <div className="w-full sm:w-80 space-y-2 text-xs">
-                <div className="flex justify-between text-zinc-400">
+                <div className="flex justify-between text-[#64748b]">
                   <span>Subtotal</span>
-                  <span className="font-mono text-white">
-                    Rp {Number(invoice.subtotal).toLocaleString("id-ID")}
+                  <span className="tabular-nums font-medium text-[#172033]">
+                    Rp{Number(invoice.subtotal).toLocaleString("id-ID")}
                   </span>
                 </div>
                 {Number(invoice.discountAmount) > 0 && (
-                  <div className="flex justify-between text-emerald-400">
+                  <div className="flex justify-between text-emerald-700">
                     <span>Diskon</span>
-                    <span className="font-mono">
-                      - Rp {Number(invoice.discountAmount).toLocaleString("id-ID")}
+                    <span className="tabular-nums">
+                      - Rp{Number(invoice.discountAmount).toLocaleString("id-ID")}
                     </span>
                   </div>
                 )}
                 {Number(invoice.taxAmount) > 0 && (
-                  <div className="flex justify-between text-zinc-400">
+                  <div className="flex justify-between text-[#64748b]">
                     <span>Pajak</span>
-                    <span className="font-mono text-white">
-                      + Rp {Number(invoice.taxAmount).toLocaleString("id-ID")}
+                    <span className="tabular-nums text-[#172033]">
+                      + Rp{Number(invoice.taxAmount).toLocaleString("id-ID")}
                     </span>
                   </div>
                 )}
-                <div className="border-t border-zinc-800 pt-2.5 flex justify-between text-sm font-bold text-white">
+                <div className="border-t border-slate-200 pt-2.5 flex justify-between text-sm font-bold text-[#172033]">
                   <span>Total Tagihan</span>
-                  <span className="font-mono text-blue-400 text-base">
-                    Rp {Number(invoice.total).toLocaleString("id-ID")}
+                  <span className="tabular-nums text-[#2563eb] text-base">
+                    Rp{Number(invoice.total).toLocaleString("id-ID")}
                   </span>
                 </div>
 
                 {/* Info Akumulasi Pembayaran Riil */}
                 {totalPaid > 0 && (
-                  <div className="flex justify-between text-emerald-400 pt-1 border-t border-zinc-800/80">
+                  <div className="flex justify-between text-emerald-700 pt-1 border-t border-slate-100">
                     <span>Telah Dibayar</span>
-                    <span className="font-mono font-bold">
-                      - Rp {totalPaid.toLocaleString("id-ID")}
+                    <span className="tabular-nums font-bold">
+                      - Rp{totalPaid.toLocaleString("id-ID")}
                     </span>
                   </div>
                 )}
 
-                <div className="border-t border-zinc-700/80 pt-2 flex justify-between items-center text-sm font-bold">
-                  <span className="text-zinc-300">Sisa Tagihan:</span>
+                <div className="border-t border-slate-200 pt-2 flex justify-between items-center text-sm font-bold">
+                  <span className="text-[#334155]">Sisa Tagihan:</span>
                   <span
-                    className={`font-mono text-base ${
-                      balanceDue <= 0 ? "text-emerald-400" : "text-amber-400"
+                    className={`tabular-nums text-base ${
+                      balanceDue <= 0 ? "text-emerald-700" : "text-amber-700"
                     }`}
                   >
-                    Rp {balanceDue.toLocaleString("id-ID")}
+                    Rp{balanceDue.toLocaleString("id-ID")}
                   </span>
                 </div>
               </div>
@@ -531,19 +529,19 @@ function InvoiceDetailContent({
 
           {/* Section: Riwayat Catatan Pembayaran */}
           {invoice.payments && invoice.payments.length > 0 && (
-            <div className="mt-8 border-t border-zinc-800 pt-6">
+            <div className="mt-8 border-t border-slate-200 pt-6">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-700">
                   Riwayat Pembayaran Diterima
                 </h3>
-                <span className="text-xs text-zinc-400">
+                <span className="text-xs text-[#64748b]">
                   {invoice.payments.length} transaksi pembayaran
                 </span>
               </div>
 
-              <div className="overflow-x-auto rounded-xl border border-zinc-800 bg-[#121318]">
+              <div className="overflow-x-auto rounded-lg border border-slate-200 bg-[#f8fafc]">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-zinc-800 bg-zinc-900/60 text-zinc-400 font-semibold">
+                  <thead className="border-b border-slate-200 bg-slate-50 text-[#64748b] font-semibold">
                     <tr>
                       <th className="px-4 py-2.5">Tanggal</th>
                       <th className="px-4 py-2.5">Metode</th>
@@ -551,7 +549,7 @@ function InvoiceDetailContent({
                       <th className="px-4 py-2.5 text-right">Jumlah Dibayar</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-zinc-800/60 text-zinc-200 font-mono">
+                  <tbody className="divide-y divide-slate-200 text-[#334155]">
                     {invoice.payments.map((p) => {
                       const pDateStr = new Date(p.paymentDate).toLocaleDateString("id-ID", {
                         day: "numeric",
@@ -561,18 +559,20 @@ function InvoiceDetailContent({
 
                       return (
                         <tr key={p.id}>
-                          <td className="px-4 py-2.5 text-zinc-300">{pDateStr}</td>
-                          <td className="px-4 py-2.5 font-sans">
-                            <span className="rounded bg-zinc-800 px-2 py-0.5 text-[11px] text-zinc-300">
+                          <td className="px-4 py-2.5 text-[#64748b]">{pDateStr}</td>
+                          <td className="px-4 py-2.5">
+                            <span className="rounded bg-white border border-slate-200 px-2 py-0.5 text-[11px] font-medium text-[#334155]">
                               {PAYMENT_METHODS[p.paymentMethod] || p.paymentMethod}
                             </span>
                           </td>
-                          <td className="px-4 py-2.5 font-sans text-zinc-400">
-                            {p.reference && <span className="font-mono text-white mr-2">#{p.reference}</span>}
+                          <td className="px-4 py-2.5 text-[#64748b]">
+                            {p.reference && (
+                              <span className="font-mono text-[#172033] mr-2">#{p.reference}</span>
+                            )}
                             {p.notes || "-"}
                           </td>
-                          <td className="px-4 py-2.5 text-right font-bold text-emerald-400">
-                            Rp {Number(p.amount).toLocaleString("id-ID")}
+                          <td className="px-4 py-2.5 text-right font-bold text-emerald-700 tabular-nums">
+                            Rp{Number(p.amount).toLocaleString("id-ID")}
                           </td>
                         </tr>
                       );
@@ -586,13 +586,13 @@ function InvoiceDetailContent({
 
         {/* Bilah Aksi Kanan Bawah */}
         <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
-          {/* Tombol Catat Pembayaran */}
           {balanceDue > 0 && invoice.status !== "CANCELLED" && (
             <button
+              type="button"
               onClick={handleOpenPayment}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-emerald-600/25 hover:from-emerald-500 hover:to-teal-500 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 transition"
             >
-              <CreditCard className="w-4 h-4" />
+              <CreditCard className="w-4 h-4" aria-hidden="true" />
               <span>Catat Pembayaran</span>
             </button>
           )}
@@ -600,83 +600,94 @@ function InvoiceDetailContent({
           <Link
             href={`/invoices/${id}/print`}
             target="_blank"
-            className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-800/80 px-4 py-2 text-sm font-semibold text-zinc-200 hover:bg-zinc-700 hover:text-white transition shadow-sm"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#cbd5e1] bg-white px-4 py-2 text-sm font-semibold text-[#334155] hover:bg-slate-50 hover:text-[#172033] transition"
             title="Buka pratinjau cetak dan simpan PDF"
           >
-            <Printer className="w-4 h-4" />
+            <Printer className="w-4 h-4" aria-hidden="true" />
             <span>Cetak / PDF</span>
           </Link>
 
           <Link
             href={`/invoices/${id}/edit`}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-700 bg-zinc-800/80 px-4 py-2 text-sm font-semibold text-zinc-200 hover:bg-zinc-700 hover:text-white transition shadow-sm"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#cbd5e1] bg-white px-4 py-2 text-sm font-semibold text-[#334155] hover:bg-slate-50 hover:text-[#172033] transition"
           >
-            <Edit className="w-4 h-4 text-zinc-400" />
+            <Edit className="w-4 h-4 text-[#64748b]" aria-hidden="true" />
             <span>Edit</span>
           </Link>
 
           {invoice.status !== "PAID" && (
             <button
+              type="button"
               onClick={() => handleStatusChange("PAID")}
               disabled={updating}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-emerald-600/20 hover:bg-emerald-500 disabled:opacity-50 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50 transition"
             >
-              <Check className="w-4 h-4" />
+              <Check className="w-4 h-4" aria-hidden="true" />
               <span>Tandai Lunas</span>
             </button>
           )}
 
           {invoice.status !== "SENT" && (
             <button
+              type="button"
               onClick={() => handleStatusChange("SENT")}
               disabled={updating}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-blue-600/20 hover:bg-blue-500 disabled:opacity-50 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563eb] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1d4ed8] disabled:opacity-50 transition"
             >
-              <Send className="w-4 h-4" />
+              <Send className="w-4 h-4" aria-hidden="true" />
               <span>Tandai Terkirim</span>
             </button>
           )}
 
           <button
+            type="button"
             onClick={() => setConfirmDelete(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/40 bg-rose-950/40 px-4 py-2 text-sm font-semibold text-rose-300 hover:bg-rose-900/60 transition shadow-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-100 transition"
           >
-            <Trash2 className="w-4 h-4 text-rose-400" />
+            <Trash2 className="w-4 h-4 text-red-600" aria-hidden="true" />
             <span>Hapus</span>
           </button>
         </div>
 
         {/* Modal Catat Pembayaran */}
         {openPaymentModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-            <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-[#16171d] p-6 shadow-2xl">
-              <div className="flex items-center justify-between pb-4 border-b border-zinc-800">
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="payment-modal-title"
+          >
+            <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xl">
+              <div className="flex items-center justify-between pb-4 border-b border-slate-200">
                 <div>
-                  <h3 className="text-base font-bold text-white">Catat Pembayaran</h3>
-                  <p className="text-xs text-zinc-400 mt-0.5">
+                  <h3 id="payment-modal-title" className="text-base font-bold text-[#172033]">
+                    Catat Pembayaran
+                  </h3>
+                  <p className="text-xs text-[#64748b] mt-0.5">
                     Invoice #{invoice.documentNumber}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setOpenPaymentModal(false)}
-                  className="text-zinc-400 hover:text-white"
+                  aria-label="Tutup modal pembayaran"
+                  className="rounded-lg p-1 text-[#64748b] hover:bg-slate-100 hover:text-[#172033]"
                 >
                   ✕
                 </button>
               </div>
 
               <form onSubmit={handleRecordPayment} className="mt-4 space-y-4">
-                <div className="rounded-xl border border-amber-500/30 bg-amber-950/30 p-3 text-xs">
-                  <span className="text-amber-300">Sisa Tagihan Saat Ini:</span>
-                  <p className="text-base font-bold text-white font-mono mt-0.5">
-                    Rp {balanceDue.toLocaleString("id-ID")}
+                <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs">
+                  <span className="text-amber-800 font-medium">Sisa Tagihan Saat Ini:</span>
+                  <p className="text-base font-bold text-[#172033] tabular-nums mt-0.5">
+                    Rp{balanceDue.toLocaleString("id-ID")}
                   </p>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-400 mb-1.5">
-                    Jumlah Nominal Diterima (Rp) <span className="text-rose-400">*</span>
+                  <label className="block text-sm font-medium text-[#334155] mb-1.5">
+                    Jumlah Nominal Diterima (Rp) <span className="text-red-600">*</span>
                   </label>
                   <ShadcnNumberInput
                     value={paymentAmount}
@@ -686,66 +697,69 @@ function InvoiceDetailContent({
                     align="right"
                   />
                   {paymentAmount === balanceDue && (
-                    <p className="mt-1 text-[11px] text-emerald-400">
-                      ✓ Pembayaran penuh (akan langsung melunasi invoice).
+                    <p className="mt-1 text-xs text-emerald-700">
+                      Pembayaran penuh (akan langsung melunasi invoice).
                     </p>
                   )}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-400 mb-1.5">
-                    Tanggal Pembayaran <span className="text-rose-400">*</span>
+                  <label htmlFor="payment-date" className="block text-sm font-medium text-[#334155] mb-1.5">
+                    Tanggal Pembayaran <span className="text-red-600">*</span>
                   </label>
                   <input
+                    id="payment-date"
                     type="date"
                     value={paymentDate}
                     onChange={(e) => setPaymentDate(e.target.value)}
                     required
-                    className="w-full rounded-xl border border-zinc-700 bg-[#121318] px-3 py-2 text-sm text-white outline-none focus:border-blue-500"
+                    className="w-full rounded-lg border border-[#cbd5e1] bg-white px-3 py-2 text-sm text-[#172033] outline-none focus:border-[#2563eb] focus:ring-4 focus:ring-[#dbeafe]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-400 mb-1.5">
+                  <label className="block text-sm font-medium text-[#334155] mb-1.5">
                     Metode Pembayaran
                   </label>
                   <Select value={paymentMethod} onValueChange={(val) => setPaymentMethod(val)}>
-                    <SelectTrigger className="w-full rounded-xl border border-zinc-700 bg-zinc-800/80 hover:bg-zinc-800 px-3 py-2 text-sm text-white h-10 outline-none focus:border-blue-500">
+                    <SelectTrigger className="w-full">
                       <SelectValue placeholder="Pilih Metode Pembayaran" />
                     </SelectTrigger>
-                    <SelectContent className="border-zinc-700 bg-[#1e2029] text-white">
-                      <SelectItem value="BANK_TRANSFER" className="cursor-pointer">Transfer Bank</SelectItem>
-                      <SelectItem value="CASH" className="cursor-pointer">Tunai / Cash</SelectItem>
-                      <SelectItem value="QRIS" className="cursor-pointer">QRIS</SelectItem>
-                      <SelectItem value="CREDIT_CARD" className="cursor-pointer">Kartu Kredit</SelectItem>
-                      <SelectItem value="OTHER" className="cursor-pointer">Lainnya</SelectItem>
+                    <SelectContent>
+                      <SelectItem value="BANK_TRANSFER">Transfer Bank</SelectItem>
+                      <SelectItem value="CASH">Tunai / Cash</SelectItem>
+                      <SelectItem value="QRIS">QRIS</SelectItem>
+                      <SelectItem value="CREDIT_CARD">Kartu Kredit</SelectItem>
+                      <SelectItem value="OTHER">Lainnya</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-400 mb-1.5">
+                  <label htmlFor="payment-ref" className="block text-sm font-medium text-[#334155] mb-1.5">
                     Nomor Referensi / Bukti Transfer (Opsional)
                   </label>
                   <input
+                    id="payment-ref"
                     type="text"
                     placeholder="Contoh: BCA-TRX-94829"
                     value={paymentReference}
                     onChange={(e) => setPaymentReference(e.target.value)}
-                    className="w-full rounded-xl border border-zinc-700 bg-[#121318] px-3 py-2 text-sm text-white placeholder-zinc-500 outline-none focus:border-blue-500"
+                    className="w-full rounded-lg border border-[#cbd5e1] bg-white px-3 py-2 text-sm text-[#172033] placeholder-[#94a3b8] outline-none focus:border-[#2563eb] focus:ring-4 focus:ring-[#dbeafe]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-400 mb-1.5">
+                  <label htmlFor="payment-notes" className="block text-sm font-medium text-[#334155] mb-1.5">
                     Catatan Pembayaran (Opsional)
                   </label>
                   <input
+                    id="payment-notes"
                     type="text"
-                    placeholder="Contoh: Diterima oleh tim keuangan via rekening BCA"
+                    placeholder="Contoh: Diterima via rekening bisnis"
                     value={paymentNotes}
                     onChange={(e) => setPaymentNotes(e.target.value)}
-                    className="w-full rounded-xl border border-zinc-700 bg-[#121318] px-3 py-2 text-sm text-white placeholder-zinc-500 outline-none focus:border-blue-500"
+                    className="w-full rounded-lg border border-[#cbd5e1] bg-white px-3 py-2 text-sm text-[#172033] placeholder-[#94a3b8] outline-none focus:border-[#2563eb] focus:ring-4 focus:ring-[#dbeafe]"
                   />
                 </div>
 
@@ -753,14 +767,14 @@ function InvoiceDetailContent({
                   <button
                     type="button"
                     onClick={() => setOpenPaymentModal(false)}
-                    className="rounded-xl border border-zinc-700 bg-zinc-800 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-zinc-700"
+                    className="rounded-lg border border-[#cbd5e1] bg-white px-4 py-2 text-xs font-semibold text-[#334155] hover:bg-slate-50"
                   >
                     Batal
                   </button>
                   <button
                     type="submit"
                     disabled={savingPayment}
-                    className="rounded-xl bg-emerald-600 px-5 py-2 text-xs font-semibold text-white hover:bg-emerald-500 disabled:opacity-50 transition"
+                    className="rounded-lg bg-emerald-600 px-5 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50 transition"
                   >
                     {savingPayment ? "Menyimpan..." : "Simpan Pembayaran"}
                   </button>
@@ -772,19 +786,26 @@ function InvoiceDetailContent({
 
         {/* Modal Konfirmasi Hapus */}
         {confirmDelete && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-            <div className="w-full max-w-sm rounded-2xl border border-zinc-800 bg-[#16171d] p-6 shadow-2xl">
-              <h3 className="text-base font-bold text-white">Hapus Invoice?</h3>
-              <p className="mt-2 text-xs text-zinc-400">
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="delete-invoice-title"
+          >
+            <div className="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-6 shadow-xl">
+              <h3 id="delete-invoice-title" className="text-base font-bold text-[#172033]">
+                Hapus Invoice?
+              </h3>
+              <p className="mt-2 text-xs text-[#64748b]">
                 Apakah Anda yakin ingin menghapus invoice{" "}
-                <span className="font-bold text-white">{invoice.documentNumber}</span>? Tindakan ini tidak dapat dibatalkan.
+                <span className="font-bold text-[#172033]">{invoice.documentNumber}</span>? Tindakan ini tidak dapat dibatalkan.
               </p>
               <div className="mt-6 flex justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(false)}
                   disabled={isDeleting}
-                  className="rounded-xl border border-zinc-700 bg-zinc-800 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-zinc-700"
+                  className="rounded-lg border border-[#cbd5e1] bg-white px-4 py-2 text-xs font-semibold text-[#334155] hover:bg-slate-50"
                 >
                   Batal
                 </button>
@@ -792,7 +813,7 @@ function InvoiceDetailContent({
                   type="button"
                   onClick={handleDelete}
                   disabled={isDeleting}
-                  className="rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-500 disabled:opacity-50"
+                  className="rounded-lg bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-50"
                 >
                   {isDeleting ? "Menghapus..." : "Ya, Hapus"}
                 </button>
@@ -813,9 +834,9 @@ export default function InvoiceDetailPage({
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#0c0d12] text-zinc-400">
+        <div className="flex min-h-screen items-center justify-center bg-[#f8fafc] text-[#64748b] text-sm">
           <div className="flex items-center gap-3">
-            <div className="h-5 w-5 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />
+            <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#2563eb] border-t-transparent" />
             <span>Memuat rincian invoice...</span>
           </div>
         </div>

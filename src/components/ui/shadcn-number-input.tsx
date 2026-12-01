@@ -52,7 +52,7 @@ export function ShadcnNumberInput({
       placeholder={placeholder}
       disabled={disabled}
       className={cn(
-        "w-full rounded-xl border border-zinc-700/80 bg-[#121318] px-3 py-1.5 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 h-9",
+        "w-full rounded-lg border border-[#cbd5e1] bg-white px-3 py-1.5 text-sm text-[#172033] placeholder-[#94a3b8] tabular-nums outline-none transition focus:border-[#2563eb] focus:ring-4 focus:ring-[#dbeafe] disabled:bg-slate-50 disabled:opacity-60 h-10",
         align === "right" && "text-right",
         align === "left" && "text-left",
         align === "center" && "text-center",

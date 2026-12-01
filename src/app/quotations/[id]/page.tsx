@@ -57,11 +57,11 @@ type Profile = {
 };
 
 const STATUS_LABELS: Record<string, { label: string; className: string }> = {
-  DRAFT: { label: "Draft", className: "bg-zinc-800 border-zinc-700 text-zinc-400" },
-  SENT: { label: "Terkirim", className: "bg-blue-950/70 border-blue-500/30 text-blue-400" },
-  ACCEPTED: { label: "Disetujui", className: "bg-emerald-950/70 border-emerald-500/30 text-emerald-400" },
-  REJECTED: { label: "Ditolak", className: "bg-rose-950/70 border-rose-500/30 text-rose-400" },
-  CANCELLED: { label: "Dibatalkan", className: "bg-zinc-900 border-zinc-800 text-zinc-500" },
+  DRAFT: { label: "Draft", className: "bg-slate-100 border-slate-200 text-[#475569]" },
+  SENT: { label: "Terkirim", className: "bg-[#eff6ff] border-blue-200 text-[#1d4ed8]" },
+  ACCEPTED: { label: "Disetujui", className: "bg-emerald-50 border-emerald-200 text-emerald-800" },
+  REJECTED: { label: "Ditolak", className: "bg-red-50 border-red-200 text-red-800" },
+  CANCELLED: { label: "Dibatalkan", className: "bg-slate-100 border-slate-200 text-[#64748b]" },
 };
 
 function QuotationDetailContent({
@@ -219,7 +219,7 @@ function QuotationDetailContent({
 
   const statusInfo = STATUS_LABELS[quotation.status] || {
     label: quotation.status,
-    className: "bg-zinc-800 text-zinc-400",
+    className: "bg-slate-100 border-slate-200 text-[#64748b]",
   };
 
   const formattedIssueDate = new Date(quotation.issueDate).toLocaleDateString(
@@ -242,7 +242,7 @@ function QuotationDetailContent({
       action={
         <div className="flex items-center gap-2">
           <span
-            className={`rounded-full border px-3 py-1 text-xs font-semibold ${statusInfo.className}`}
+            className={`rounded-md border px-3 py-1 text-xs font-semibold ${statusInfo.className}`}
           >
             {statusInfo.label}
           </span>
@@ -254,62 +254,60 @@ function QuotationDetailContent({
         <div>
           <Link
             href="/quotations"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 hover:text-white transition group"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#cbd5e1] bg-white px-3 py-1.5 text-xs font-semibold text-[#334155] hover:bg-slate-50 hover:text-[#172033] transition"
           >
-            <span className="flex h-7 items-center rounded-lg border border-zinc-700/80 bg-zinc-800/90 px-2.5 py-1 text-zinc-300 group-hover:border-zinc-500 group-hover:bg-zinc-700 group-hover:text-white transition">
-              ← Kembali ke Penawaran
-            </span>
+            <span>&larr; Kembali ke Penawaran</span>
           </Link>
         </div>
 
         {/* Paper Quotation Box */}
-        <div className="rounded-2xl border border-zinc-800 bg-[#16171d] p-6 sm:p-10 shadow-xl">
+        <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-10">
           {/* Header penawaran: Pengirim vs Penerima */}
-          <div className="flex flex-col gap-8 sm:flex-row sm:justify-between border-b border-zinc-800 pb-8">
+          <div className="flex flex-col gap-8 sm:flex-row sm:justify-between border-b border-slate-200 pb-8">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-purple-400">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#2563eb]">
                 Pemberi Penawaran
               </span>
-              <h2 className="mt-1 text-xl font-bold text-white">
+              <h2 className="mt-1 text-xl font-bold text-[#172033]">
                 {profile?.businessName || "Bisnis Saya"}
               </h2>
               {profile?.businessAddress && (
-                <p className="mt-1 text-xs text-zinc-400 whitespace-pre-line">
+                <p className="mt-1 text-xs text-[#64748b] whitespace-pre-line">
                   {profile.businessAddress}
                 </p>
               )}
               {profile?.businessEmail && (
-                <p className="mt-0.5 text-xs text-zinc-400">
+                <p className="mt-0.5 text-xs text-[#64748b]">
                   Email: {profile.businessEmail}
                 </p>
               )}
               {profile?.businessPhone && (
-                <p className="mt-0.5 text-xs text-zinc-400">
+                <p className="mt-0.5 text-xs text-[#64748b]">
                   Telp: {profile.businessPhone}
                 </p>
               )}
               {profile?.taxNumber && (
-                <p className="mt-0.5 text-xs text-zinc-400">
+                <p className="mt-0.5 text-xs text-[#64748b]">
                   NPWP: {profile.taxNumber}
                 </p>
               )}
             </div>
 
             <div className="sm:text-right">
-              <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#64748b]">
                 Ditujukan Kepada
               </span>
-              <h3 className="mt-1 text-lg font-bold text-white">
+              <h3 className="mt-1 text-lg font-bold text-[#172033]">
                 {quotation.customer.name}
               </h3>
               {invoiceAddress(quotation.customer.address)}
               {quotation.customer.email && (
-                <p className="mt-0.5 text-xs text-zinc-400">
+                <p className="mt-0.5 text-xs text-[#64748b]">
                   Email: {quotation.customer.email}
                 </p>
               )}
               {quotation.customer.phone && (
-                <p className="mt-0.5 text-xs text-zinc-400">
+                <p className="mt-0.5 text-xs text-[#64748b]">
                   Telp: {quotation.customer.phone}
                 </p>
               )}
@@ -317,30 +315,30 @@ function QuotationDetailContent({
           </div>
 
           {/* Info Tanggal & Nomor */}
-          <div className="grid grid-cols-2 gap-4 py-6 sm:grid-cols-4 border-b border-zinc-800 text-xs">
+          <div className="grid grid-cols-2 gap-4 py-6 sm:grid-cols-4 border-b border-slate-200 text-xs">
             <div>
-              <span className="font-medium text-zinc-500">Nomor Penawaran</span>
-              <p className="mt-1 font-bold text-white text-sm">
+              <span className="font-medium text-[#64748b]">Nomor Penawaran</span>
+              <p className="mt-1 font-bold text-[#172033] text-sm">
                 {quotation.documentNumber}
               </p>
             </div>
             <div>
-              <span className="font-medium text-zinc-500">Tanggal Terbit</span>
-              <p className="mt-1 font-semibold text-zinc-200">
+              <span className="font-medium text-[#64748b]">Tanggal Terbit</span>
+              <p className="mt-1 font-semibold text-[#172033]">
                 {formattedIssueDate}
               </p>
             </div>
             <div>
-              <span className="font-medium text-zinc-500">Masa Berlaku</span>
-              <p className="mt-1 font-semibold text-zinc-200">
+              <span className="font-medium text-[#64748b]">Masa Berlaku</span>
+              <p className="mt-1 font-semibold text-[#172033]">
                 {formattedDueDate || "-"}
               </p>
             </div>
             <div>
-              <span className="font-medium text-zinc-500">Status Penawaran</span>
+              <span className="font-medium text-[#64748b]">Status Penawaran</span>
               <div className="mt-1">
                 <span
-                  className={`inline-flex rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${statusInfo.className}`}
+                  className={`inline-flex rounded-md border px-2.5 py-0.5 text-[11px] font-semibold ${statusInfo.className}`}
                 >
                   {statusInfo.label}
                 </span>
@@ -352,28 +350,28 @@ function QuotationDetailContent({
           <div className="py-6 overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-zinc-800 text-zinc-400">
+                <tr className="border-b border-slate-200 text-[#64748b]">
                   <th className="py-3 font-semibold">Deskripsi</th>
                   <th className="py-3 text-right font-semibold">Qty</th>
                   <th className="py-3 text-right font-semibold">Harga Satuan</th>
                   <th className="py-3 text-right font-semibold">Estimasi Biaya</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/60 text-zinc-200">
+              <tbody className="divide-y divide-slate-100 text-[#334155]">
                 {quotation.items.map((item) => (
                   <tr key={item.id}>
                     <td className="py-3.5">
-                      <div className="font-medium text-white">{item.description}</div>
-                      <div className="text-[11px] text-zinc-500">{item.unit}</div>
+                      <div className="font-medium text-[#172033]">{item.description}</div>
+                      <div className="text-[11px] text-[#64748b]">{item.unit}</div>
                     </td>
-                    <td className="py-3.5 text-right font-mono">
+                    <td className="py-3.5 text-right tabular-nums">
                       {Number(item.quantity).toLocaleString("id-ID")}
                     </td>
-                    <td className="py-3.5 text-right font-mono">
-                      Rp {Number(item.unitPrice).toLocaleString("id-ID")}
+                    <td className="py-3.5 text-right tabular-nums">
+                      Rp{Number(item.unitPrice).toLocaleString("id-ID")}
                     </td>
-                    <td className="py-3.5 text-right font-mono font-semibold text-white">
-                      Rp {Number(item.lineTotal).toLocaleString("id-ID")}
+                    <td className="py-3.5 text-right tabular-nums font-semibold text-[#172033]">
+                      Rp{Number(item.lineTotal).toLocaleString("id-ID")}
                     </td>
                   </tr>
                 ))}
@@ -382,20 +380,20 @@ function QuotationDetailContent({
           </div>
 
           {/* Summary Totals */}
-          <div className="border-t border-zinc-800 pt-6">
+          <div className="border-t border-slate-200 pt-6">
             <div className="flex flex-col gap-6 sm:flex-row sm:justify-between">
               {/* Catatan / Terms */}
-              <div className="flex-1 space-y-3 text-xs text-zinc-400">
+              <div className="flex-1 space-y-3 text-xs text-[#64748b]">
                 {quotation.notes && (
                   <div>
-                    <span className="font-semibold text-zinc-300">Catatan:</span>
+                    <span className="font-semibold text-[#334155]">Catatan:</span>
                     <p className="mt-0.5 whitespace-pre-line">{quotation.notes}</p>
                   </div>
                 )}
                 {quotation.terms && (
                   <div>
-                    <span className="font-semibold text-zinc-300">
-                      Syarat & Ketentuan:
+                    <span className="font-semibold text-[#334155]">
+                      Syarat &amp; Ketentuan:
                     </span>
                     <p className="mt-0.5 whitespace-pre-line">{quotation.terms}</p>
                   </div>
@@ -404,32 +402,32 @@ function QuotationDetailContent({
 
               {/* Rincian Angka */}
               <div className="w-full sm:w-72 space-y-2 text-xs">
-                <div className="flex justify-between text-zinc-400">
+                <div className="flex justify-between text-[#64748b]">
                   <span>Subtotal</span>
-                  <span className="font-mono text-white">
-                    Rp {Number(quotation.subtotal).toLocaleString("id-ID")}
+                  <span className="tabular-nums font-medium text-[#172033]">
+                    Rp{Number(quotation.subtotal).toLocaleString("id-ID")}
                   </span>
                 </div>
                 {Number(quotation.discountAmount) > 0 && (
-                  <div className="flex justify-between text-emerald-400">
+                  <div className="flex justify-between text-emerald-700">
                     <span>Diskon</span>
-                    <span className="font-mono">
-                      - Rp {Number(quotation.discountAmount).toLocaleString("id-ID")}
+                    <span className="tabular-nums">
+                      - Rp{Number(quotation.discountAmount).toLocaleString("id-ID")}
                     </span>
                   </div>
                 )}
                 {Number(quotation.taxAmount) > 0 && (
-                  <div className="flex justify-between text-zinc-400">
+                  <div className="flex justify-between text-[#64748b]">
                     <span>Pajak</span>
-                    <span className="font-mono text-white">
-                      + Rp {Number(quotation.taxAmount).toLocaleString("id-ID")}
+                    <span className="tabular-nums text-[#172033]">
+                      + Rp{Number(quotation.taxAmount).toLocaleString("id-ID")}
                     </span>
                   </div>
                 )}
-                <div className="border-t border-zinc-800 pt-3 flex justify-between text-sm sm:text-base font-bold text-white">
+                <div className="border-t border-slate-200 pt-3 flex justify-between text-sm sm:text-base font-bold text-[#172033]">
                   <span>Total Estimasi</span>
-                  <span className="font-mono text-purple-400 text-lg">
-                    Rp {Number(quotation.total).toLocaleString("id-ID")}
+                  <span className="tabular-nums text-[#2563eb] text-lg">
+                    Rp{Number(quotation.total).toLocaleString("id-ID")}
                   </span>
                 </div>
               </div>
@@ -442,74 +440,84 @@ function QuotationDetailContent({
           <Link
             href={`/quotations/${id}/print`}
             target="_blank"
-            className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-800/80 px-4 py-2 text-sm font-semibold text-zinc-200 hover:bg-zinc-700 hover:text-white transition shadow-sm"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#cbd5e1] bg-white px-4 py-2 text-sm font-semibold text-[#334155] hover:bg-slate-50 hover:text-[#172033] transition"
             title="Buka pratinjau cetak dan simpan PDF"
           >
-            <Printer className="w-4 h-4" />
+            <Printer className="w-4 h-4" aria-hidden="true" />
             <span>Cetak / PDF</span>
           </Link>
 
           {quotation.convertedTo ? (
             <Link
               href={`/invoices/${quotation.convertedTo.id}`}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-950/60 px-4 py-2 text-sm font-semibold text-emerald-300 hover:bg-emerald-900/60 transition shadow-sm"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-100 transition"
             >
               <span>Lihat Invoice #{quotation.convertedTo.documentNumber}</span>
             </Link>
           ) : (
             <button
+              type="button"
               onClick={handleConvertToInvoice}
               disabled={converting}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-purple-600/20 hover:from-purple-500 hover:to-indigo-500 disabled:opacity-50 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563eb] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1d4ed8] disabled:opacity-50 transition"
             >
-              <Zap className="w-4 h-4" />
+              <Zap className="w-4 h-4" aria-hidden="true" />
               <span>{converting ? "Mengonversi..." : "Konversi ke Invoice"}</span>
             </button>
           )}
 
           <Link
             href={`/quotations/${id}/edit`}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-700 bg-zinc-800/80 px-4 py-2 text-sm font-semibold text-zinc-200 hover:bg-zinc-700 hover:text-white transition shadow-sm"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#cbd5e1] bg-white px-4 py-2 text-sm font-semibold text-[#334155] hover:bg-slate-50 hover:text-[#172033] transition"
           >
-            <Edit className="w-4 h-4 text-zinc-400" />
+            <Edit className="w-4 h-4 text-[#64748b]" aria-hidden="true" />
             <span>Edit</span>
           </Link>
 
           {quotation.status !== "ACCEPTED" && !quotation.convertedTo && (
             <button
+              type="button"
               onClick={() => handleStatusChange("ACCEPTED")}
               disabled={updating}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-emerald-600/20 hover:bg-emerald-500 disabled:opacity-50 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50 transition"
             >
-              <Check className="w-4 h-4" />
+              <Check className="w-4 h-4" aria-hidden="true" />
               <span>Tandai Disetujui</span>
             </button>
           )}
 
           <button
+            type="button"
             onClick={() => setConfirmDelete(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/40 bg-rose-950/40 px-4 py-2 text-sm font-semibold text-rose-300 hover:bg-rose-900/60 transition shadow-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-100 transition"
           >
-            <Trash2 className="w-4 h-4 text-rose-400" />
+            <Trash2 className="w-4 h-4 text-red-600" aria-hidden="true" />
             <span>Hapus</span>
           </button>
         </div>
 
         {/* Modal Konfirmasi Hapus */}
         {confirmDelete && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-            <div className="w-full max-w-sm rounded-2xl border border-zinc-800 bg-[#16171d] p-6 shadow-2xl">
-              <h3 className="text-base font-bold text-white">Hapus Penawaran?</h3>
-              <p className="mt-2 text-xs text-zinc-400">
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="delete-quotation-title"
+          >
+            <div className="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-6 shadow-xl">
+              <h3 id="delete-quotation-title" className="text-base font-bold text-[#172033]">
+                Hapus Penawaran?
+              </h3>
+              <p className="mt-2 text-xs text-[#64748b]">
                 Apakah Anda yakin ingin menghapus penawaran{" "}
-                <span className="font-bold text-white">{quotation.documentNumber}</span>? Tindakan ini tidak dapat dibatalkan.
+                <span className="font-bold text-[#172033]">{quotation.documentNumber}</span>? Tindakan ini tidak dapat dibatalkan.
               </p>
               <div className="mt-6 flex justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(false)}
                   disabled={isDeleting}
-                  className="rounded-xl border border-zinc-700 bg-zinc-800 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-zinc-700"
+                  className="rounded-lg border border-[#cbd5e1] bg-white px-4 py-2 text-xs font-semibold text-[#334155] hover:bg-slate-50"
                 >
                   Batal
                 </button>
@@ -517,7 +525,7 @@ function QuotationDetailContent({
                   type="button"
                   onClick={handleDelete}
                   disabled={isDeleting}
-                  className="rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-500 disabled:opacity-50"
+                  className="rounded-lg bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-50"
                 >
                   {isDeleting ? "Menghapus..." : "Ya, Hapus"}
                 </button>
@@ -533,7 +541,7 @@ function QuotationDetailContent({
 function invoiceAddress(address: string | null) {
   if (!address) return null;
   return (
-    <p className="mt-1 text-xs text-zinc-400 whitespace-pre-line">
+    <p className="mt-1 text-xs text-[#64748b] whitespace-pre-line">
       {address}
     </p>
   );
@@ -547,9 +555,9 @@ export default function QuotationDetailPage({
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#0c0d12] text-zinc-400">
+        <div className="flex min-h-screen items-center justify-center bg-[#f8fafc] text-[#64748b] text-sm">
           <div className="flex items-center gap-3">
-            <div className="h-5 w-5 animate-spin rounded-full border-2 border-purple-500 border-t-transparent" />
+            <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#2563eb] border-t-transparent" />
             <span>Memuat rincian penawaran...</span>
           </div>
         </div>

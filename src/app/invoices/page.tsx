@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, useTransition } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Plus, AlertTriangle, FileText } from "lucide-react";
@@ -34,13 +34,13 @@ type QuotaInfo = {
 };
 
 const STATUS_LABELS: Record<string, { label: string; className: string }> = {
-  DRAFT: { label: "Draft", className: "bg-zinc-800 border-zinc-700 text-zinc-400" },
-  SENT: { label: "Terkirim", className: "bg-blue-950/70 border-blue-500/30 text-blue-400" },
-  ACCEPTED: { label: "Disetujui", className: "bg-teal-950/70 border-teal-500/30 text-teal-400" },
-  REJECTED: { label: "Ditolak", className: "bg-rose-950/70 border-rose-500/30 text-rose-400" },
-  PAID: { label: "Lunas", className: "bg-emerald-950/70 border-emerald-500/30 text-emerald-400" },
-  OVERDUE: { label: "Jatuh Tempo", className: "bg-amber-950/70 border-amber-500/30 text-amber-400" },
-  CANCELLED: { label: "Dibatalkan", className: "bg-zinc-900 border-zinc-800 text-zinc-500" },
+  DRAFT: { label: "Draft", className: "bg-slate-100 border-slate-200 text-[#475569]" },
+  SENT: { label: "Terkirim", className: "bg-[#eff6ff] border-blue-200 text-[#1d4ed8]" },
+  ACCEPTED: { label: "Disetujui", className: "bg-emerald-50 border-emerald-200 text-emerald-800" },
+  REJECTED: { label: "Ditolak", className: "bg-red-50 border-red-200 text-red-800" },
+  PAID: { label: "Lunas", className: "bg-emerald-50 border-emerald-200 text-emerald-800" },
+  OVERDUE: { label: "Jatuh Tempo", className: "bg-amber-50 border-amber-200 text-amber-800" },
+  CANCELLED: { label: "Dibatalkan", className: "bg-slate-100 border-slate-200 text-[#64748b]" },
 };
 
 export default function InvoicesPage() {
@@ -50,57 +50,63 @@ export default function InvoicesPage() {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedStatus, setSelectedStatus] = useState<string>("ALL");
+  const searchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const [, startTransition] = useTransition();
+  const loadInvoices = useCallback(
+    async (search = "", status = "ALL") => {
+      try {
+        const params = new URLSearchParams();
+        if (search) params.append("search", search);
+        if (status !== "ALL") params.append("status", status);
 
-  const loadInvoices = useCallback(async (search = "", status = "ALL") => {
-    try {
-      const params = new URLSearchParams();
-      if (search) params.append("search", search);
-      if (status !== "ALL") params.append("status", status);
+        const url = params.toString() ? `/api/invoices?${params.toString()}` : "/api/invoices";
+        const res = await fetch(url);
 
-      const url = params.toString() ? `/api/invoices?${params.toString()}` : "/api/invoices";
-      const res = await fetch(url);
+        if (res.status === 401) {
+          router.push("/login");
+          return;
+        }
 
-      if (res.status === 401) {
-        router.push("/login");
-        return;
+        if (!res.ok) {
+          throw new Error("Gagal mengambil data invoice.");
+        }
+
+        const data = await res.json();
+        setInvoices(data.invoices || []);
+        if (data.quota) {
+          setQuota(data.quota);
+        }
+      } catch {
+        toast.error("Tidak dapat memuat daftar invoice. Silakan coba lagi.");
+      } finally {
+        setLoading(false);
       }
-
-      if (!res.ok) {
-        throw new Error("Gagal mengambil data invoice.");
-      }
-
-      const data = await res.json();
-      setInvoices(data.invoices || []);
-      if (data.quota) {
-        setQuota(data.quota);
-      }
-    } catch {
-      toast.error("Tidak dapat memuat daftar invoice. Silakan coba lagi.");
-    } finally {
-      setLoading(false);
-    }
-  }, [router]);
+    },
+    [router]
+  );
 
   useEffect(() => {
     const timer = setTimeout(() => {
       void loadInvoices();
     }, 0);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
+    };
   }, [loadInvoices]);
 
   function handleSearchChange(e: React.ChangeEvent<HTMLInputElement>) {
     const val = e.target.value;
     setSearchTerm(val);
-    startTransition(() => {
-      loadInvoices(val, selectedStatus);
-    });
+    if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
+    searchTimerRef.current = setTimeout(() => {
+      void loadInvoices(val, selectedStatus);
+    }, 250);
   }
 
   function handleStatusFilter(status: string) {
     setSelectedStatus(status);
-    loadInvoices(searchTerm, status);
+    void loadInvoices(searchTerm, status);
   }
 
   const statuses = [
@@ -119,30 +125,32 @@ export default function InvoicesPage() {
       action={
         <Link
           href="/invoices/new"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:bg-blue-500"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563eb] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#1d4ed8]"
         >
-          <Plus className="h-4 w-4" />
+          <Plus className="h-4 w-4" aria-hidden="true" />
           <span>Buat Invoice Baru</span>
         </Link>
       }
     >
       {/* Banner Peringatan Kuota Free Tercapai */}
       {quota?.isLimitReached && (
-        <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-rose-500/40 bg-rose-950/30 p-4.5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-6 flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-500/20 text-rose-400">
-              <AlertTriangle className="h-5 w-5" />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-700">
+              <AlertTriangle className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <h4 className="text-sm font-bold text-white">Batas Kuota Bulanan Paket Free Telah Tercapai</h4>
-              <p className="mt-0.5 text-xs text-rose-300/90">
-                Anda telah menggunakan seluruh kuota ({quota.usedThisMonth}/{quota.invoiceLimit} invoice) bulan ini. Upgrade ke Langganan Bulanan untuk membuat invoice tanpa batas.
+              <h2 className="text-sm font-bold text-[#172033]">
+                Batas Kuota Bulanan Paket Free Telah Tercapai
+              </h2>
+              <p className="mt-0.5 text-xs text-amber-900">
+                Anda telah menggunakan seluruh kuota ({quota.usedThisMonth}/{quota.invoiceLimit} invoice) bulan ini. Upgrade ke Premium untuk membuat invoice tanpa batas.
               </p>
             </div>
           </div>
           <Link
             href="/settings/subscription"
-            className="self-start sm:self-auto shrink-0 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white shadow-md hover:bg-rose-500 transition"
+            className="self-start sm:self-auto shrink-0 rounded-lg bg-[#2563eb] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1d4ed8] transition"
           >
             Upgrade Paket
           </Link>
@@ -151,31 +159,37 @@ export default function InvoicesPage() {
 
       {/* Info Kuota jika Free belum tercapai */}
       {quota && quota.planCode === "FREE" && !quota.isLimitReached && quota.invoiceLimit !== null && (
-        <div className="mb-6 flex items-center justify-between rounded-xl border border-zinc-800 bg-[#16171d] px-4 py-3 text-xs text-zinc-400">
+        <div className="mb-6 flex items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-3 text-xs text-[#64748b]">
           <span>
-            Kuota invoice bulan ini: <strong className="text-white">{quota.usedThisMonth}</strong> / {quota.invoiceLimit}
+            Kuota invoice bulan ini:{" "}
+            <strong className="text-[#172033]">{quota.usedThisMonth}</strong> / {quota.invoiceLimit}
           </span>
-          <span className="text-zinc-500">Sisa kuota: {Math.max(0, quota.invoiceLimit - quota.usedThisMonth)}</span>
+          <span>Sisa kuota: {Math.max(0, quota.invoiceLimit - quota.usedThisMonth)}</span>
         </div>
       )}
 
       {/* Action Bar Search */}
-      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1 sm:max-w-md">
+          <label htmlFor="invoice-search" className="sr-only">
+            Cari invoice
+          </label>
           <input
+            id="invoice-search"
             type="text"
             placeholder="Cari nomor invoice atau pelanggan..."
             value={searchTerm}
             onChange={handleSearchChange}
-            className="w-full rounded-xl border border-zinc-700/80 bg-[#16171d] px-4 py-2.5 text-sm text-white shadow-sm outline-none transition placeholder-zinc-500 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+            className="w-full rounded-lg border border-[#cbd5e1] bg-white px-4 py-2.5 text-sm text-[#172033] outline-none transition placeholder-[#94a3b8] focus:border-[#2563eb] focus:ring-4 focus:ring-[#dbeafe]"
           />
           {searchTerm && (
             <button
+              type="button"
               onClick={() => {
                 setSearchTerm("");
-                loadInvoices("", selectedStatus);
+                void loadInvoices("", selectedStatus);
               }}
-              className="absolute right-3 top-2.5 text-xs text-zinc-400 hover:text-white"
+              className="absolute right-3 top-2.5 text-xs font-medium text-[#64748b] hover:text-[#172033]"
             >
               Reset
             </button>
@@ -184,15 +198,18 @@ export default function InvoicesPage() {
       </div>
 
       {/* Status Tabs */}
-      <div className="mb-6 flex flex-wrap gap-2">
+      <div className="mb-6 flex flex-wrap gap-2" role="tablist" aria-label="Filter status invoice">
         {statuses.map((tab) => (
           <button
             key={tab.key}
+            type="button"
+            role="tab"
+            aria-selected={selectedStatus === tab.key}
             onClick={() => handleStatusFilter(tab.key)}
-            className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
+            className={`rounded-lg px-4 py-2 text-xs font-semibold transition ${
               selectedStatus === tab.key
-                ? "bg-blue-600 text-white shadow-md shadow-blue-600/20"
-                : "border border-zinc-800 bg-[#16171d] text-zinc-400 hover:bg-zinc-800/60 hover:text-white"
+                ? "bg-[#2563eb] text-white"
+                : "border border-slate-200 bg-white text-[#64748b] hover:bg-slate-50 hover:text-[#172033]"
             }`}
           >
             {tab.label}
@@ -202,20 +219,20 @@ export default function InvoicesPage() {
 
       {/* Content Table */}
       {loading ? (
-        <div className="rounded-2xl border border-zinc-800 bg-[#16171d] p-12 text-center text-zinc-400">
+        <div className="rounded-xl border border-slate-200 bg-white p-12 text-center text-sm text-[#64748b]">
           Memuat daftar invoice...
         </div>
       ) : invoices.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-zinc-800 bg-[#16171d] p-12 text-center">
+        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center">
           <div className="flex justify-center mb-3">
-            <FileText className="w-12 h-12 text-zinc-600" />
+            <FileText className="w-11 h-11 text-slate-300" aria-hidden="true" />
           </div>
-          <h3 className="mt-2 text-lg font-bold text-white">
+          <h2 className="mt-2 text-lg font-bold text-[#172033]">
             {searchTerm || selectedStatus !== "ALL"
               ? "Tidak ada invoice yang sesuai"
               : "Belum ada invoice"}
-          </h3>
-          <p className="mt-1 text-sm text-zinc-400">
+          </h2>
+          <p className="mt-1 text-sm text-[#64748b]">
             {searchTerm || selectedStatus !== "ALL"
               ? "Silakan coba ubah filter atau kata kunci pencarian."
               : "Buat invoice pertama Anda untuk mulai menagih pelanggan secara profesional."}
@@ -223,30 +240,31 @@ export default function InvoicesPage() {
           {!searchTerm && selectedStatus === "ALL" && (
             <Link
               href="/invoices/new"
-              className="mt-5 inline-flex items-center rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 transition"
+              className="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-[#2563eb] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1d4ed8] transition"
             >
-              + Buat Invoice Pertama
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              <span>Buat Invoice Pertama</span>
             </Link>
           )}
         </div>
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-[#16171d] shadow-sm">
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-zinc-800 bg-[#13141a] text-xs font-semibold uppercase text-zinc-400">
+              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-[#64748b]">
                 <tr>
-                  <th className="px-6 py-4">Nomor Invoice</th>
-                  <th className="px-6 py-4">Pelanggan</th>
-                  <th className="px-6 py-4">Tanggal</th>
-                  <th className="px-6 py-4">Total Tagihan</th>
-                  <th className="px-6 py-4">Status</th>
+                  <th className="px-6 py-3.5">Nomor Invoice</th>
+                  <th className="px-6 py-3.5">Pelanggan</th>
+                  <th className="px-6 py-3.5">Tanggal</th>
+                  <th className="px-6 py-3.5 text-right">Total Tagihan</th>
+                  <th className="px-6 py-3.5">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/80">
+              <tbody className="divide-y divide-slate-100">
                 {invoices.map((inv) => {
                   const statusInfo = STATUS_LABELS[inv.status] || {
                     label: inv.status,
-                    className: "bg-zinc-800 border-zinc-700 text-zinc-400",
+                    className: "bg-slate-100 border-slate-200 text-[#64748b]",
                   };
 
                   const formattedTotal = Number(inv.total).toLocaleString("id-ID");
@@ -264,35 +282,33 @@ export default function InvoicesPage() {
                     : null;
 
                   return (
-                    <tr
-                      key={inv.id}
-                      onClick={() => router.push(`/invoices/${inv.id}`)}
-                      className="cursor-pointer hover:bg-zinc-800/50 transition group"
-                      title="Klik untuk melihat detail invoice"
-                    >
+                    <tr key={inv.id} className="hover:bg-slate-50 transition">
                       <td className="px-6 py-4">
-                        <span className="font-bold text-blue-400 group-hover:text-blue-300 group-hover:underline">
+                        <Link
+                          href={`/invoices/${inv.id}`}
+                          className="font-semibold text-[#2563eb] hover:text-[#1d4ed8] hover:underline"
+                        >
                           {inv.documentNumber}
-                        </span>
+                        </Link>
                       </td>
                       <td className="px-6 py-4">
-                        <div className="font-semibold text-white group-hover:text-zinc-100">{inv.customer.name}</div>
+                        <div className="font-semibold text-[#172033]">{inv.customer.name}</div>
                         {inv.customer.email && (
-                          <div className="text-xs text-zinc-500">{inv.customer.email}</div>
+                          <div className="text-xs text-[#64748b]">{inv.customer.email}</div>
                         )}
                       </td>
-                      <td className="px-6 py-4 text-zinc-300">
+                      <td className="px-6 py-4 text-[#334155]">
                         <div>{issueDateStr}</div>
                         {dueDateStr && (
-                          <div className="text-xs text-zinc-500">Jatuh tempo: {dueDateStr}</div>
+                          <div className="text-xs text-[#64748b]">Jatuh tempo: {dueDateStr}</div>
                         )}
                       </td>
-                      <td className="px-6 py-4 font-bold text-white">
-                        Rp {formattedTotal}
+                      <td className="px-6 py-4 text-right font-bold text-[#172033] tabular-nums">
+                        Rp{formattedTotal}
                       </td>
                       <td className="px-6 py-4">
                         <span
-                          className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${statusInfo.className}`}
+                          className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold ${statusInfo.className}`}
                         >
                           {statusInfo.label}
                         </span>

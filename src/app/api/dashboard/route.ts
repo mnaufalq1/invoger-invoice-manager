@@ -19,30 +19,14 @@ export async function GET() {
 
     const userId = session.user.id;
 
-    // Pastikan akun memiliki profil dan paket.
-    await prisma.profile.upsert({
-      where: { userId },
-      update: {},
-      create: { userId },
-    });
-
-    await prisma.subscription.upsert({
-      where: { userId },
-      update: {},
-      create: {
-        userId,
-        planCode: "FREE",
-        status: "ACTIVE",
-      },
-    });
-
     const [
-      profile,
-      subscription,
+      existingProfile,
+      existingSubscription,
       quotaSummary,
       invoiceCount,
-      paidInvoices,
+      paidInvoicesAggregate,
       paymentsAggregate,
+      unpaidAggregate,
       unpaidInvoices,
       quotationCount,
       recentInvoices,
@@ -58,13 +42,22 @@ export async function GET() {
       prisma.document.count({
         where: { userId, type: "INVOICE" },
       }),
-      prisma.document.findMany({
+      prisma.document.aggregate({
         where: { userId, type: "INVOICE", status: "PAID" },
-        select: { total: true },
+        _sum: { total: true },
       }),
       prisma.payment.aggregate({
         where: { userId },
         _sum: { amount: true },
+      }),
+      prisma.document.aggregate({
+        where: {
+          userId,
+          type: "INVOICE",
+          status: { in: ["DRAFT", "SENT", "OVERDUE"] },
+        },
+        _count: { id: true },
+        _sum: { total: true },
       }),
       prisma.document.findMany({
         where: {
@@ -83,6 +76,7 @@ export async function GET() {
           },
         },
         orderBy: { createdAt: "desc" },
+        take: 5,
       }),
       prisma.document.count({
         where: { userId, type: "QUOTATION" },
@@ -91,7 +85,12 @@ export async function GET() {
         where: { userId, type: "INVOICE" },
         orderBy: { createdAt: "desc" },
         take: 5,
-        include: {
+        select: {
+          id: true,
+          documentNumber: true,
+          total: true,
+          status: true,
+          dueDate: true,
           customer: {
             select: { name: true },
           },
@@ -99,18 +98,23 @@ export async function GET() {
       }),
     ]);
 
+    // Hanya buat record default jika benar-benar belum ada (hindari write upsert pada setiap GET)
+    const [profile, subscription] = await Promise.all([
+      existingProfile ?? prisma.profile.create({ data: { userId } }),
+      existingSubscription ??
+        prisma.subscription.create({
+          data: { userId, planCode: "FREE", status: "ACTIVE" },
+          include: { plan: true },
+        }),
+    ]);
+
     // Pendapatan riil: jumlah dari catatan Payment atau total invoice PAID
-    const paidFromInvoices = paidInvoices.reduce(
-      (acc, inv) => acc + Number(inv.total),
-      0
-    );
+    const paidFromInvoices = Number(paidInvoicesAggregate._sum.total || 0);
     const paidFromPayments = Number(paymentsAggregate._sum.amount || 0);
     const totalPaidRevenue = Math.max(paidFromPayments, paidFromInvoices);
 
-    const totalUnpaidAmount = unpaidInvoices.reduce(
-      (acc, inv) => acc + Number(inv.total),
-      0
-    );
+    const totalUnpaidAmount = Number(unpaidAggregate._sum.total || 0);
+    const unpaidCount = unpaidAggregate._count.id;
 
     const isPremium = Boolean(quotaSummary?.subscription?.isPremium || subscription?.planCode === "PREMIUM");
 
@@ -124,7 +128,7 @@ export async function GET() {
       stats: {
         invoiceCount,
         paidRevenue: totalPaidRevenue,
-        unpaidCount: unpaidInvoices.length,
+        unpaidCount,
         unpaidAmount: totalUnpaidAmount,
         quotationCount,
       },
@@ -136,7 +140,7 @@ export async function GET() {
         total: Number(inv.total),
         dueDate: inv.dueDate ? inv.dueDate.toISOString() : null,
       })),
-      unpaidInvoices: unpaidInvoices.slice(0, 5).map((inv) => ({
+      unpaidInvoices: unpaidInvoices.map((inv) => ({
         id: inv.id,
         documentNumber: inv.documentNumber,
         customerName: inv.customer?.name || "Pelanggan",

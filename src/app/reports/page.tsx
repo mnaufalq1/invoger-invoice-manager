@@ -57,11 +57,11 @@ const PERIOD_LABELS: Record<string, string> = {
 };
 
 const STATUS_LABELS: Record<string, { label: string; color: string; barColor: string }> = {
-  PAID: { label: "Lunas", color: "text-emerald-400", barColor: "bg-emerald-500" },
-  SENT: { label: "Terkirim", color: "text-blue-400", barColor: "bg-blue-500" },
-  DRAFT: { label: "Draft", color: "text-zinc-400", barColor: "bg-zinc-600" },
-  OVERDUE: { label: "Jatuh Tempo", color: "text-amber-400", barColor: "bg-amber-500" },
-  CANCELLED: { label: "Dibatalkan", color: "text-zinc-500", barColor: "bg-zinc-800" },
+  PAID: { label: "Lunas", color: "text-emerald-700", barColor: "bg-emerald-600" },
+  SENT: { label: "Terkirim", color: "text-[#2563eb]", barColor: "bg-[#2563eb]" },
+  DRAFT: { label: "Draft", color: "text-[#64748b]", barColor: "bg-slate-400" },
+  OVERDUE: { label: "Jatuh Tempo", color: "text-amber-700", barColor: "bg-amber-500" },
+  CANCELLED: { label: "Dibatalkan", color: "text-[#64748b]", barColor: "bg-slate-300" },
 };
 
 function formatRupiah(amount: number) {
@@ -110,7 +110,6 @@ export default function ReportsPage() {
 
   function handlePeriodChange(newPeriod: string) {
     setPeriod(newPeriod);
-    void loadReport(newPeriod);
   }
 
   async function handleDownloadPdf() {
@@ -134,20 +133,20 @@ export default function ReportsPage() {
   return (
     <AppShell
       title="Laporan Bisnis"
-      subtitle="Analisis performa omzet kas masuk, tagihan piutang, dan efektivitas penawaran bisnis Anda."
+      subtitle="Analisis performa omzet kas masuk, tagihan piutang, dan efektivitas penawaran."
       action={
-        <div className="flex items-center gap-2.5 print:hidden">
+        <div className="flex flex-wrap items-center gap-2.5 print:hidden">
           {/* Filter Periode */}
-          <div className="flex items-center rounded-xl border border-zinc-800 bg-[#16171d] p-1">
+          <div className="flex flex-wrap items-center rounded-lg border border-slate-200 bg-white p-1">
             {Object.entries(PERIOD_LABELS).map(([key, label]) => (
               <button
                 key={key}
                 type="button"
                 onClick={() => handlePeriodChange(key)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
                   period === key
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    ? "bg-[#2563eb] text-white"
+                    : "text-[#64748b] hover:text-[#172033]"
                 }`}
               >
                 {label}
@@ -160,16 +159,16 @@ export default function ReportsPage() {
             type="button"
             onClick={handleDownloadPdf}
             disabled={isExporting}
-            className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/90 hover:bg-zinc-800 disabled:opacity-50 px-3.5 py-2 text-xs font-semibold text-zinc-200 transition-colors shadow-sm cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#cbd5e1] bg-white hover:bg-slate-50 disabled:opacity-50 px-3.5 py-2 text-xs font-semibold text-[#172033] transition-colors"
           >
             {isExporting ? (
               <>
-                <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-400" />
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#2563eb]" aria-hidden="true" />
                 <span>Menyimpan PDF...</span>
               </>
             ) : (
               <>
-                <Download className="w-3.5 h-3.5 text-blue-400" />
+                <Download className="w-3.5 h-3.5 text-[#2563eb]" aria-hidden="true" />
                 <span>Unduh PDF</span>
               </>
             )}
@@ -182,79 +181,79 @@ export default function ReportsPage() {
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-28 rounded-2xl bg-zinc-900/70 border border-zinc-800 animate-pulse" />
+              <div key={i} className="h-28 rounded-xl bg-white border border-slate-200 animate-pulse" />
             ))}
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Card 1: Omzet Terbayar */}
-            <div className="rounded-2xl border border-zinc-800 bg-[#16171d] p-5 shadow-sm">
+            <div className="rounded-xl border border-slate-200 bg-white p-5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#64748b]">
                   Omzet Kas Masuk
                 </span>
-                <div className="p-2 rounded-xl bg-emerald-950/60 border border-emerald-500/30 text-emerald-400">
-                  <TrendingUp className="w-4 h-4" />
+                <div className="p-2 rounded-lg bg-emerald-50 text-emerald-700">
+                  <TrendingUp className="w-4 h-4" aria-hidden="true" />
                 </div>
               </div>
-              <p className="text-2xl font-extrabold text-white mt-3">
+              <p className="text-2xl font-bold text-[#172033] mt-3 tabular-nums">
                 {formatRupiah(s?.totalRevenue || 0)}
               </p>
-              <p className="text-xs text-zinc-500 mt-1">
+              <p className="text-xs text-[#64748b] mt-1 tabular-nums">
                 Dari {formatRupiah(s?.totalGrossInvoiced || 0)} total invoice
               </p>
             </div>
 
             {/* Card 2: Piutang / Menunggu Pembayaran */}
-            <div className="rounded-2xl border border-zinc-800 bg-[#16171d] p-5 shadow-sm">
+            <div className="rounded-xl border border-slate-200 bg-white p-5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#64748b]">
                   Menunggu Pelunasan
                 </span>
-                <div className="p-2 rounded-xl bg-amber-950/60 border border-amber-500/30 text-amber-400">
-                  <Clock className="w-4 h-4" />
+                <div className="p-2 rounded-lg bg-amber-50 text-amber-700">
+                  <Clock className="w-4 h-4" aria-hidden="true" />
                 </div>
               </div>
-              <p className="text-2xl font-extrabold text-amber-400 mt-3">
+              <p className="text-2xl font-bold text-amber-700 mt-3 tabular-nums">
                 {formatRupiah(s?.totalOutstanding || 0)}
               </p>
-              <p className="text-xs text-zinc-500 mt-1">
+              <p className="text-xs text-[#64748b] mt-1">
                 Sisa saldo tagihan aktif
               </p>
             </div>
 
             {/* Card 3: Tagihan Jatuh Tempo */}
-            <div className="rounded-2xl border border-zinc-800 bg-[#16171d] p-5 shadow-sm">
+            <div className="rounded-xl border border-slate-200 bg-white p-5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#64748b]">
                   Jatuh Tempo (Overdue)
                 </span>
-                <div className="p-2 rounded-xl bg-rose-950/60 border border-rose-500/30 text-rose-400">
-                  <AlertCircle className="w-4 h-4" />
+                <div className="p-2 rounded-lg bg-red-50 text-red-700">
+                  <AlertCircle className="w-4 h-4" aria-hidden="true" />
                 </div>
               </div>
-              <p className="text-2xl font-extrabold text-rose-400 mt-3">
+              <p className="text-2xl font-bold text-red-700 mt-3 tabular-nums">
                 {formatRupiah(s?.totalOverdue || 0)}
               </p>
-              <p className="text-xs text-zinc-500 mt-1">
+              <p className="text-xs text-[#64748b] mt-1">
                 Perlu tindak lanjut penagihan
               </p>
             </div>
 
             {/* Card 4: Konversi Quotation */}
-            <div className="rounded-2xl border border-zinc-800 bg-[#16171d] p-5 shadow-sm">
+            <div className="rounded-xl border border-slate-200 bg-white p-5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#64748b]">
                   Konversi Penawaran
                 </span>
-                <div className="p-2 rounded-xl bg-blue-950/60 border border-blue-500/30 text-blue-400">
-                  <FileCheck className="w-4 h-4" />
+                <div className="p-2 rounded-lg bg-[#eff6ff] text-[#2563eb]">
+                  <FileCheck className="w-4 h-4" aria-hidden="true" />
                 </div>
               </div>
-              <p className="text-2xl font-extrabold text-blue-400 mt-3">
+              <p className="text-2xl font-bold text-[#2563eb] mt-3 tabular-nums">
                 {s?.conversionRate ?? 0}%
               </p>
-              <p className="text-xs text-zinc-500 mt-1">
+              <p className="text-xs text-[#64748b] mt-1">
                 {s?.acceptedQuotations ?? 0} dari {s?.totalQuotations ?? 0} penawaran disetujui
               </p>
             </div>
@@ -264,20 +263,20 @@ export default function ReportsPage() {
         {/* SECTION 2: BREAKDOWN & TOP CUSTOMERS */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Distribusi Status Invoice */}
-          <div className="rounded-2xl border border-zinc-800 bg-[#16171d] p-6 shadow-sm">
-            <h3 className="text-base font-bold text-white flex items-center gap-2 mb-4">
-              <Calendar className="w-4 h-4 text-blue-400" />
-              Rekapitulasi Status Invoice ({PERIOD_LABELS[period]})
-            </h3>
+          <div className="rounded-xl border border-slate-200 bg-white p-6">
+            <h2 className="text-base font-bold text-[#172033] flex items-center gap-2 mb-4">
+              <Calendar className="w-4 h-4 text-[#2563eb]" aria-hidden="true" />
+              <span>Rekapitulasi Status Invoice ({PERIOD_LABELS[period]})</span>
+            </h2>
 
             {loading ? (
               <div className="space-y-4 py-4 animate-pulse">
                 {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="h-6 bg-zinc-900 rounded" />
+                  <div key={i} className="h-6 bg-slate-100 rounded" />
                 ))}
               </div>
             ) : totalInvoices === 0 ? (
-              <div className="py-12 text-center text-zinc-500 text-xs">
+              <div className="py-12 text-center text-[#64748b] text-xs">
                 Belum ada data invoice pada periode ini.
               </div>
             ) : (
@@ -293,15 +292,15 @@ export default function ReportsPage() {
                           {config.label} ({stat.count})
                         </span>
                         <div className="flex items-center gap-2">
-                          <span className="text-zinc-200 font-bold">
+                          <span className="text-[#172033] font-bold tabular-nums">
                             {formatRupiah(stat.total)}
                           </span>
-                          <span className="text-zinc-500 text-[11px] w-8 text-right">
+                          <span className="text-[#64748b] text-[11px] w-8 text-right tabular-nums">
                             {percentage}%
                           </span>
                         </div>
                       </div>
-                      <div className="h-2 w-full rounded-full bg-zinc-900 overflow-hidden">
+                      <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all ${config.barColor}`}
                           style={{ width: `${percentage}%` }}
@@ -315,42 +314,42 @@ export default function ReportsPage() {
           </div>
 
           {/* Top 5 Pelanggan Teratas */}
-          <div className="rounded-2xl border border-zinc-800 bg-[#16171d] p-6 shadow-sm">
-            <h3 className="text-base font-bold text-white flex items-center gap-2 mb-4">
-              <Users className="w-4 h-4 text-indigo-400" />
-              Pelanggan Teratas Berdasarkan Omzet
-            </h3>
+          <div className="rounded-xl border border-slate-200 bg-white p-6">
+            <h2 className="text-base font-bold text-[#172033] flex items-center gap-2 mb-4">
+              <Users className="w-4 h-4 text-[#2563eb]" aria-hidden="true" />
+              <span>Pelanggan Teratas Berdasarkan Omzet</span>
+            </h2>
 
             {loading ? (
               <div className="space-y-3 py-4 animate-pulse">
                 {[1, 2, 3].map((i) => (
-                  <div key={i} className="h-10 bg-zinc-900 rounded-xl" />
+                  <div key={i} className="h-10 bg-slate-100 rounded-lg" />
                 ))}
               </div>
             ) : (data?.topCustomers || []).length === 0 ? (
-              <div className="py-12 text-center text-zinc-500 text-xs">
+              <div className="py-12 text-center text-[#64748b] text-xs">
                 Belum ada transaksi pelanggan pada periode ini.
               </div>
             ) : (
-              <div className="divide-y divide-zinc-800/80">
+              <div className="divide-y divide-slate-100">
                 {data?.topCustomers.map((c, idx) => (
                   <div key={c.id} className="py-3 flex items-center justify-between first:pt-0 last:pb-0">
                     <div className="flex items-center gap-3">
-                      <div className="w-7 h-7 rounded-lg bg-zinc-800 flex items-center justify-center text-xs font-bold text-zinc-300">
+                      <div className="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center text-xs font-bold text-[#334155]">
                         {idx + 1}
                       </div>
                       <div>
-                        <p className="text-sm font-semibold text-white">{c.name}</p>
-                        <p className="text-[11px] text-zinc-500">
+                        <p className="text-sm font-semibold text-[#172033]">{c.name}</p>
+                        <p className="text-[11px] text-[#64748b]">
                           {c.invoiceCount} transaksi tagihan
                         </p>
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className="text-xs font-bold text-emerald-400">
+                      <p className="text-xs font-bold text-emerald-700 tabular-nums">
                         {formatRupiah(c.totalPaid)}
                       </p>
-                      <p className="text-[10px] text-zinc-500">
+                      <p className="text-[10px] text-[#64748b] tabular-nums">
                         Total {formatRupiah(c.totalInvoiced)}
                       </p>
                     </div>
@@ -362,28 +361,28 @@ export default function ReportsPage() {
         </div>
 
         {/* SECTION 3: RIWAYAT PEMBAYARAN TERBARU */}
-        <div className="rounded-2xl border border-zinc-800 bg-[#16171d] p-6 shadow-sm">
+        <div className="rounded-xl border border-slate-200 bg-white p-6">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <CreditCard className="w-4 h-4 text-emerald-400" />
-              Riwayat Penerimaan Pembayaran Terbaru
-            </h3>
-            <span className="text-xs text-zinc-500">
+            <h2 className="text-base font-bold text-[#172033] flex items-center gap-2">
+              <CreditCard className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+              <span>Riwayat Penerimaan Pembayaran Terbaru</span>
+            </h2>
+            <span className="text-xs text-[#64748b]">
               Maks. 10 transaksi terakhir
             </span>
           </div>
 
           {loading ? (
-            <div className="py-8 text-center text-zinc-500 text-xs">Memuat data pembayaran...</div>
+            <div className="py-8 text-center text-[#64748b] text-xs">Memuat data pembayaran...</div>
           ) : (data?.recentPayments || []).length === 0 ? (
-            <div className="py-8 text-center text-zinc-500 text-xs">
+            <div className="py-8 text-center text-[#64748b] text-xs">
               Belum ada catatan pembayaran yang diterima pada periode ini.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-zinc-800 text-zinc-400">
+                  <tr className="border-b border-slate-200 text-[#64748b]">
                     <th className="pb-3 font-semibold">Tanggal</th>
                     <th className="pb-3 font-semibold">No. Invoice</th>
                     <th className="pb-3 font-semibold">Pelanggan</th>
@@ -391,26 +390,26 @@ export default function ReportsPage() {
                     <th className="pb-3 font-semibold text-right">Jumlah Dibayar</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-800/60 text-zinc-200">
+                <tbody className="divide-y divide-slate-100 text-[#334155]">
                   {data?.recentPayments.map((p) => (
-                    <tr key={p.id} className="hover:bg-zinc-900/40">
-                      <td className="py-3 text-zinc-400">
+                    <tr key={p.id} className="hover:bg-slate-50">
+                      <td className="py-3 text-[#64748b]">
                         {new Date(p.paymentDate).toLocaleDateString("id-ID", {
                           day: "numeric",
                           month: "short",
                           year: "numeric",
                         })}
                       </td>
-                      <td className="py-3 font-mono font-medium text-blue-400">
+                      <td className="py-3 font-mono font-medium text-[#2563eb]">
                         {p.invoiceNumber}
                       </td>
-                      <td className="py-3 font-medium text-white">{p.customerName}</td>
-                      <td className="py-3 text-zinc-400">
-                        <span className="px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 text-[10px]">
+                      <td className="py-3 font-medium text-[#172033]">{p.customerName}</td>
+                      <td className="py-3 text-[#64748b]">
+                        <span className="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[10px] font-medium text-[#334155]">
                           {p.paymentMethod.replace("_", " ")}
                         </span>
                       </td>
-                      <td className="py-3 text-right font-bold text-emerald-400">
+                      <td className="py-3 text-right font-bold text-emerald-700 tabular-nums">
                         {formatRupiah(p.amount)}
                       </td>
                     </tr>

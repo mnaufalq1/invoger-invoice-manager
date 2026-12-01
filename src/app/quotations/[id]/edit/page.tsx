@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useState, use } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ArrowLeft, Plus, X } from "lucide-react";
 import { toast } from "sonner";
 import AppShell from "@/components/app-shell";
 import { ShadcnNumberInput } from "@/components/ui/shadcn-number-input";
@@ -191,8 +192,8 @@ function EditQuotationContent({
 
   if (loading) {
     return (
-      <AppShell>
-        <div className="flex min-h-[50vh] items-center justify-center text-zinc-500">
+      <AppShell title="Edit Penawaran">
+        <div className="flex min-h-[40vh] items-center justify-center text-sm text-[#64748b]">
           Memuat form edit penawaran...
         </div>
       </AppShell>
@@ -209,42 +210,41 @@ function EditQuotationContent({
         <div>
           <Link
             href={`/quotations/${id}`}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 hover:text-white transition group"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#cbd5e1] bg-white px-3 py-1.5 text-xs font-semibold text-[#334155] hover:bg-slate-50 hover:text-[#172033] transition"
           >
-            <span className="flex h-7 items-center rounded-lg border border-zinc-700/80 bg-zinc-800/90 px-2.5 py-1 text-zinc-300 group-hover:border-zinc-500 group-hover:bg-zinc-700 group-hover:text-white transition">
-              ← Kembali ke Detail Penawaran
-            </span>
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Kembali ke Detail Penawaran</span>
           </Link>
         </div>
 
         {error && (
-          <div className="rounded-xl border border-rose-500/30 bg-rose-950/60 p-4 text-sm font-medium text-rose-300">
+          <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Section: Pelanggan & Info Dasar */}
-          <div className="rounded-2xl border border-zinc-800 bg-[#16171d] p-6 shadow-sm">
-            <h2 className="text-base font-bold text-white">
-              Informasi Penawaran & Pelanggan
+          <div className="rounded-xl border border-slate-200 bg-white p-6">
+            <h2 className="text-base font-bold text-[#172033]">
+              Informasi Penawaran &amp; Pelanggan
             </h2>
 
-            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold uppercase text-zinc-400">
-                  Pelanggan <span className="text-red-400">*</span>
+                <label className="block text-sm font-medium text-[#334155]">
+                  Pelanggan <span className="text-red-600">*</span>
                 </label>
                 <Select value={customerId} onValueChange={(val) => setCustomerId(val)}>
-                  <SelectTrigger className="mt-1.5 w-full rounded-xl border border-zinc-700 bg-zinc-800/80 hover:bg-zinc-800 px-3 py-2 text-sm text-white h-10 outline-none transition focus:border-purple-500">
+                  <SelectTrigger className="mt-1.5 w-full">
                     <SelectValue placeholder="Pilih Pelanggan" />
                   </SelectTrigger>
-                  <SelectContent className="border-zinc-700 bg-[#1e2029] text-white">
+                  <SelectContent>
                     {customers.map((c) => (
-                      <SelectItem key={c.id} value={c.id} className="cursor-pointer">
-                        <span className="font-medium text-white">{c.name}</span>
+                      <SelectItem key={c.id} value={c.id}>
+                        <span className="font-medium text-[#172033]">{c.name}</span>
                         {c.email && (
-                          <span className="text-zinc-400 text-xs ml-1.5 font-normal">
+                          <span className="text-[#64748b] text-xs ml-1.5 font-normal">
                             ({c.email})
                           </span>
                         )}
@@ -255,55 +255,59 @@ function EditQuotationContent({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase text-zinc-400">
-                  Nomor Penawaran <span className="text-red-400">*</span>
+                <label htmlFor="edit-quo-number" className="block text-sm font-medium text-[#334155]">
+                  Nomor Penawaran <span className="text-red-600">*</span>
                 </label>
                 <input
+                  id="edit-quo-number"
                   type="text"
                   value={documentNumber}
                   onChange={(e) => setDocumentNumber(e.target.value)}
                   required
-                  className="mt-1.5 w-full rounded-xl border border-zinc-700 bg-[#101116] px-4 py-2.5 text-sm text-white outline-none transition focus:border-purple-500"
+                  className="mt-1.5 w-full rounded-lg border border-[#cbd5e1] bg-white px-3.5 py-2 text-sm text-[#172033] outline-none transition focus:border-[#2563eb] focus:ring-4 focus:ring-[#dbeafe]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase text-zinc-400">
-                  Tanggal Terbit <span className="text-red-400">*</span>
+                <label htmlFor="edit-quo-issue" className="block text-sm font-medium text-[#334155]">
+                  Tanggal Terbit <span className="text-red-600">*</span>
                 </label>
                 <input
+                  id="edit-quo-issue"
                   type="date"
                   value={issueDate}
                   onChange={(e) => setIssueDate(e.target.value)}
                   required
-                  className="mt-1.5 w-full rounded-xl border border-zinc-700 bg-[#101116] px-4 py-2.5 text-sm text-white outline-none transition focus:border-purple-500"
+                  className="mt-1.5 w-full rounded-lg border border-[#cbd5e1] bg-white px-3.5 py-2 text-sm text-[#172033] outline-none transition focus:border-[#2563eb] focus:ring-4 focus:ring-[#dbeafe]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase text-zinc-400">
+                <label htmlFor="edit-quo-due" className="block text-sm font-medium text-[#334155]">
                   Masa Berlaku (Opsional)
                 </label>
                 <input
+                  id="edit-quo-due"
                   type="date"
                   value={dueDate}
                   onChange={(e) => setDueDate(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-zinc-700 bg-[#101116] px-4 py-2.5 text-sm text-white outline-none transition focus:border-purple-500"
+                  className="mt-1.5 w-full rounded-lg border border-[#cbd5e1] bg-white px-3.5 py-2 text-sm text-[#172033] outline-none transition focus:border-[#2563eb] focus:ring-4 focus:ring-[#dbeafe]"
                 />
               </div>
             </div>
           </div>
 
           {/* Section: Daftar Item Penawaran */}
-          <div className="rounded-2xl border border-zinc-800 bg-[#16171d] p-6 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-white p-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-white">Rincian Item</h2>
+              <h2 className="text-base font-bold text-[#172033]">Rincian Item</h2>
               <button
                 type="button"
                 onClick={handleAddItem}
-                className="rounded-xl border border-purple-500/40 bg-purple-600/10 px-3 py-1.5 text-xs font-semibold text-purple-400 transition hover:bg-purple-600/20"
+                className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-[#eff6ff] px-3 py-1.5 text-xs font-semibold text-[#1d4ed8] transition hover:bg-blue-100"
               >
-                + Tambah Baris
+                <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Tambah Baris</span>
               </button>
             </div>
 
@@ -315,10 +319,10 @@ function EditQuotationContent({
                 return (
                   <div
                     key={index}
-                    className="flex flex-col gap-3 rounded-xl border border-zinc-800/80 bg-[#121318] p-3.5 sm:flex-row sm:items-center"
+                    className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-[#f8fafc] p-3.5 sm:flex-row sm:items-center"
                   >
                     <div className="flex-1">
-                      <label className="text-[11px] font-medium text-zinc-500 sm:hidden">
+                      <label className="text-xs font-medium text-[#64748b] sm:hidden">
                         Deskripsi Item
                       </label>
                       <input
@@ -328,13 +332,13 @@ function EditQuotationContent({
                         onChange={(e) =>
                           handleItemChange(index, "description", e.target.value)
                         }
-                        className="w-full rounded-lg border border-zinc-700/60 bg-transparent px-3 py-1.5 text-sm text-white outline-none focus:border-purple-500"
+                        className="w-full rounded-lg border border-[#cbd5e1] bg-white px-3 py-2 text-sm text-[#172033] placeholder-[#94a3b8] outline-none focus:border-[#2563eb] focus:ring-4 focus:ring-[#dbeafe] h-10"
                         required
                       />
                     </div>
 
                     <div className="w-full sm:w-28">
-                      <label className="text-[11px] font-medium text-zinc-500 sm:hidden">
+                      <label className="text-xs font-medium text-[#64748b] sm:hidden">
                         Qty
                       </label>
                       <ShadcnNumberInput
@@ -347,7 +351,7 @@ function EditQuotationContent({
                     </div>
 
                     <div className="w-full sm:w-24">
-                      <label className="text-[11px] font-medium text-zinc-500 sm:hidden">
+                      <label className="text-xs font-medium text-[#64748b] sm:hidden">
                         Satuan
                       </label>
                       <input
@@ -357,12 +361,12 @@ function EditQuotationContent({
                         onChange={(e) =>
                           handleItemChange(index, "unit", e.target.value)
                         }
-                        className="w-full rounded-xl border border-zinc-700/80 bg-[#121318] px-3 py-1.5 text-sm text-white outline-none focus:border-purple-500 h-9"
+                        className="w-full rounded-lg border border-[#cbd5e1] bg-white px-3 py-2 text-sm text-[#172033] outline-none focus:border-[#2563eb] focus:ring-4 focus:ring-[#dbeafe] h-10"
                       />
                     </div>
 
                     <div className="w-full sm:w-44">
-                      <label className="text-[11px] font-medium text-zinc-500 sm:hidden">
+                      <label className="text-xs font-medium text-[#64748b] sm:hidden">
                         Harga (Rp)
                       </label>
                       <ShadcnNumberInput
@@ -375,17 +379,17 @@ function EditQuotationContent({
                     </div>
 
                     <div className="flex items-center justify-between sm:w-32 sm:justify-end">
-                      <span className="text-xs font-semibold text-zinc-300">
-                        Rp {lineTotal.toLocaleString("id-ID")}
+                      <span className="text-xs font-semibold text-[#172033] tabular-nums">
+                        Rp{lineTotal.toLocaleString("id-ID")}
                       </span>
                       {items.length > 1 && (
                         <button
                           type="button"
                           onClick={() => handleRemoveItem(index)}
-                          className="ml-3 text-zinc-500 hover:text-rose-400 transition"
-                          title="Hapus baris"
+                          className="ml-3 rounded-md p-1 text-[#64748b] hover:bg-red-50 hover:text-red-600 transition"
+                          aria-label={`Hapus baris ${index + 1}`}
                         >
-                          ✕
+                          <X className="w-4 h-4" aria-hidden="true" />
                         </button>
                       )}
                     </div>
@@ -397,48 +401,50 @@ function EditQuotationContent({
 
           {/* Section: Kalkulasi Diskon, Pajak & Total */}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-zinc-800 bg-[#16171d] p-6 shadow-sm space-y-4">
+            <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-zinc-400">
+                <label htmlFor="edit-quo-notes" className="block text-sm font-medium text-[#334155]">
                   Catatan untuk Calon Klien (Opsional)
                 </label>
                 <textarea
+                  id="edit-quo-notes"
                   rows={2}
                   placeholder="Contoh: Penawaran ini dibuat berdasarkan kebutuhan yang didiskusikan."
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-zinc-700 bg-[#121318] px-3 py-2 text-sm text-white outline-none focus:border-purple-500"
+                  className="mt-1.5 w-full rounded-lg border border-[#cbd5e1] bg-white px-3.5 py-2 text-sm text-[#172033] placeholder-[#94a3b8] outline-none focus:border-[#2563eb] focus:ring-4 focus:ring-[#dbeafe]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-400">
-                  Syarat & Ketentuan (Opsional)
+                <label htmlFor="edit-quo-terms" className="block text-sm font-medium text-[#334155]">
+                  Syarat &amp; Ketentuan (Opsional)
                 </label>
                 <textarea
+                  id="edit-quo-terms"
                   rows={2}
                   placeholder="Contoh: Estimasi pengerjaan 14 hari kerja setelah penawaran disetujui."
                   value={terms}
                   onChange={(e) => setTerms(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-zinc-700 bg-[#121318] px-3 py-2 text-sm text-white outline-none focus:border-purple-500"
+                  className="mt-1.5 w-full rounded-lg border border-[#cbd5e1] bg-white px-3.5 py-2 text-sm text-[#172033] placeholder-[#94a3b8] outline-none focus:border-[#2563eb] focus:ring-4 focus:ring-[#dbeafe]"
                 />
               </div>
             </div>
 
-            <div className="rounded-2xl border border-zinc-800 bg-[#16171d] p-6 shadow-sm space-y-3">
-              <h2 className="text-base font-bold text-white mb-2">
+            <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-3">
+              <h2 className="text-base font-bold text-[#172033] mb-2">
                 Ringkasan Penawaran
               </h2>
 
-              <div className="flex items-center justify-between text-sm text-zinc-400">
+              <div className="flex items-center justify-between text-sm text-[#64748b]">
                 <span>Subtotal</span>
-                <span className="font-semibold text-white">
-                  Rp {subtotal.toLocaleString("id-ID")}
+                <span className="font-semibold text-[#172033] tabular-nums">
+                  Rp{subtotal.toLocaleString("id-ID")}
                 </span>
               </div>
 
               <div className="flex items-center justify-between gap-4 text-sm">
-                <span className="text-zinc-400">Potongan Diskon (Rp)</span>
+                <span className="text-[#64748b]">Potongan Diskon (Rp)</span>
                 <div className="w-44">
                   <ShadcnNumberInput
                     value={discountAmount}
@@ -451,7 +457,7 @@ function EditQuotationContent({
               </div>
 
               <div className="flex items-center justify-between gap-4 text-sm">
-                <span className="text-zinc-400">Pajak Tambahan (Rp)</span>
+                <span className="text-[#64748b]">Pajak Tambahan (Rp)</span>
                 <div className="w-44">
                   <ShadcnNumberInput
                     value={taxAmount}
@@ -463,24 +469,24 @@ function EditQuotationContent({
                 </div>
               </div>
 
-              <div className="border-t border-zinc-800 pt-3 flex items-center justify-between">
-                <span className="text-base font-bold text-white">Total Estimasi</span>
-                <span className="text-xl font-extrabold text-purple-400">
-                  Rp {grandTotal.toLocaleString("id-ID")}
+              <div className="border-t border-slate-200 pt-3 flex items-center justify-between">
+                <span className="text-base font-bold text-[#172033]">Total Estimasi</span>
+                <span className="text-xl font-extrabold text-[#2563eb] tabular-nums">
+                  Rp{grandTotal.toLocaleString("id-ID")}
                 </span>
               </div>
 
               <div className="pt-4 flex justify-end gap-3">
                 <Link
                   href={`/quotations/${id}`}
-                  className="rounded-xl border border-zinc-700 bg-zinc-800/80 px-4 py-2.5 text-sm font-semibold text-zinc-300 hover:bg-zinc-700 hover:text-white transition"
+                  className="rounded-lg border border-[#cbd5e1] bg-white px-4 py-2.5 text-sm font-semibold text-[#334155] hover:bg-slate-50 transition"
                 >
                   Batal
                 </Link>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-xl bg-purple-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-purple-600/25 transition hover:bg-purple-500 disabled:opacity-50"
+                  className="rounded-lg bg-[#2563eb] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1d4ed8] disabled:opacity-50"
                 >
                   {saving ? "Menyimpan..." : "Simpan Perubahan"}
                 </button>
@@ -501,9 +507,9 @@ export default function EditQuotationPage({
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#0c0d12] text-zinc-400">
+        <div className="flex min-h-screen items-center justify-center bg-[#f8fafc] text-[#64748b] text-sm">
           <div className="flex items-center gap-3">
-            <div className="h-5 w-5 animate-spin rounded-full border-2 border-purple-500 border-t-transparent" />
+            <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#2563eb] border-t-transparent" />
             <span>Memuat form edit penawaran...</span>
           </div>
         </div>
